@@ -23,3 +23,8 @@
         - [결제수단 웹훅 URL 등록하기]()
         - [웹훅 테스트]()
         - [웹훅 시나리오]()
+
+- API
+    - 결제창
+        - [1transaction](https://github.com/nicepayments/nicepay-manual/wiki/%EA%B2%B0%EC%A0%9C%EC%B0%BD-1transaction-%EB%AA%85%EC%84%B8%EC%84%9C)
+        - 2transaction
