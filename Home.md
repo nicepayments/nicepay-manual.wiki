@@ -1,7 +1,5 @@
 # 비대면 플랫폼 가이드
 
-- [위키](https://github.com/nicepayments/nicepay-manual/wiki)
-
 - 공통
     - [인증 & 승인 개념 이해하기]()
 

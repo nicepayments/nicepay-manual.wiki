@@ -2,6 +2,8 @@
 
 <h1>공통</h1>
 
+<h1><a href="https://github.com/nicepayments/nicepay-manual/wiki">위키</a></h1>
+
 <details>
     <summary>인증 & 승인 개념 이해하기</summary>
     <ul>
