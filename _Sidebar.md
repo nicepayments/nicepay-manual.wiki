@@ -1,4 +1,4 @@
-<h1><a href="https://github.com/nicepayments/nicepay-manual/wiki">Home</a> </h1>
+<h1><a href="https://github.com/nicepayments/nicepay-manual">Home</a> </h1>
 
 <h1>공통</h1>
 
@@ -15,7 +15,7 @@
 <details>
     <summary>이용가능 서비스</summary>
     <ul>
-        <li><a href="">인증</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4-%7C-%EC%9D%B8%EC%A6%9D(%EA%B2%B0%EC%A0%9C%EC%B0%BD)">인증</a> </li>
         <li><a href="">승인 및 API</a> </li>
     </ul>
 </details>
@@ -26,7 +26,7 @@
 <details>
     <summary>이용가능 서비스</summary>
     <ul>
-        <li><a href="">인증</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/%EC%9A%B4%EC%98%81-%7C-%EC%9D%B8%EC%A6%9D(%EA%B2%B0%EC%A0%9C%EC%B0%BD)">인증</a> </li>
         <li><a href="">승인 및 API</a> </li>
     </ul>
 </details>
