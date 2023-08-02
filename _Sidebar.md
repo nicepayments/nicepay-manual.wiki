@@ -15,8 +15,8 @@
 <details>
     <summary>이용가능 서비스</summary>
     <ul>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/sandbox_payments_auth">인증</a> </li>
-        <li><a href="">승인 및 API</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4-%EA%B2%B0%EC%A0%9C%EC%B0%BD">인증</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4-API">승인 및 API</a> </li>
     </ul>
 </details>
 
