@@ -13,7 +13,7 @@
 - 운영 서비스
     - 이용가능한 서비스
         - [결제창](https://github.com/nicepayments/nicepay-manual/wiki/%EC%9A%B4%EC%98%81-%EA%B2%B0%EC%A0%9C%EC%B0%BD)
-        - [API]()
+        - [API](https://github.com/nicepayments/nicepay-manual/wiki/%EC%9A%B4%EC%98%81-API)
     - 인증 & 승인 서비스 연동하기
         - [2transaction 연동 (basic 인증)]()
         - [1transaction 연동]()
