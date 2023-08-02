@@ -1,6 +1,6 @@
 <h1><a href="https://github.com/nicepayments/nicepay-manual">Home</a> </h1>
 
-<h1><a href="https://github.com/nicepayments/nicepay-manual/wiki">위키</a></h1>
+<h2><a href="https://github.com/nicepayments/nicepay-manual/wiki">위키</a></h2>
 
 <h1>공통</h1>
 
