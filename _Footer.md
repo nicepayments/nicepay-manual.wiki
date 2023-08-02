@@ -1,0 +1,1 @@
+Copyright 2023. NICE Payments. all rights reserved.
