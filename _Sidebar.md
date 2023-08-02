@@ -57,3 +57,13 @@
         <li><a href="">1 Transaction 웹훅 & 승인금액검증</a> </li>
     </ul>
 </details>
+
+
+<h1>API 명세서</h1>
+
+<details>
+    <summary>결제창</summary>
+    <ul>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/%EA%B2%B0%EC%A0%9C%EC%B0%BD-1transaction-%EB%AA%85%EC%84%B8%EC%84%9C">1Transaction</a> </li>
+    </ul>
+</details>
