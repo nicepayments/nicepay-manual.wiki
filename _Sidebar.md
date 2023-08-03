@@ -62,8 +62,86 @@
 <h1>API 명세서</h1>
 
 <details>
+    <summary>공통</summary>
+    <ul>
+        <li><a href="">토큰발급</a> </li>
+    </ul>
+</details>
+
+<details>
     <summary>결제창</summary>
     <ul>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/%EA%B2%B0%EC%A0%9C%EC%B0%BD-1transaction-%EB%AA%85%EC%84%B8%EC%84%9C">1Transaction</a> </li>
+        <li><a href="">1Transaction</a> </li>
+        <li><a href="">2Transaction</a> </li>
+    </ul>
+</details>
+
+<details>
+    <summary>승인</summary>
+    <ul>
+        <li><a href="">결제</a> </li>
+        <li><a href="">취소</a> </li>
+        <li><a href="">망상취소 - tid</a> </li>
+        <li><a href="">망상취소 - orderId</a> </li>
+        <li><a href="">거래조회 - tid</a> </li>
+        <li><a href="">거래조회 - orderId</a> </li>
+        <li><a href="">승인금액검증</a> </li>
+    </ul>
+</details>
+
+<details>
+    <summary>체크아웃</summary>
+    <ul>
+        <li><a href="">체크아웃 발급</a> </li>
+        <li><a href="">체크아웃 상태조회</a> </li>
+        <li><a href="">체크아웃 만료</a> </li>
+        <li><a href="">체크아웃 결제(1 Transaction)</a> </li>
+        <li><a href="">체크아웃 거래조회</a> </li>
+        <li><a href="">체크아웃 거래취소</a> </li>
+    </ul>
+</details>
+
+<details>
+    <summary>정기결제</summary>
+    <ul>
+        <li><a href="">빌키 발급</a> </li>
+        <li><a href="">빌키 승인</a> </li>
+        <li><a href="">발키 만료</a> </li>
+    </ul>
+</details>
+
+<details>
+    <summary>웹훅 URL</summary>
+    <ul>
+        <li><a href="">웹훅 등록</a> </li>
+        <li><a href="">웹훅 조회</a> </li>
+        <li><a href="">웹훅 수정</a> </li>
+        <li><a href="">웹훅 삭제</a> </li>
+    </ul>
+</details>
+
+<details>
+    <summary>웹훅</summary>
+    <ul>
+        <li><a href="">웹훅 (거래통보)</a> </li>
+    </ul>
+</details>
+
+<details>
+    <summary>현금영수증</summary>
+    <ul>
+        <li><a href="">현금영수증 발급</a> </li>
+        <li><a href="">현금영수증 조회</a> </li>
+        <li><a href="">현금영수증 취소 - tid</a> </li>
+        <li><a href="">현금영수증 취소 - orderId</a> </li>
+    </ul>
+</details>
+
+<details>
+    <summary>정보</summary>
+    <ul>
+        <li><a href="">카드 이벤트 조회</a> </li>
+        <li><a href="">카드 무이자 조회</a> </li>
+        <li><a href="">약관 조회</a> </li>
     </ul>
 </details>
