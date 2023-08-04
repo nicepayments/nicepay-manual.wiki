@@ -26,17 +26,17 @@
 
 - API
   - 공통
-    - [토큰발급]()
+    - [토큰발급](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-access-token.md)
   - 결제창
-      - [1 Transaction]()
-      - [2 Transaction]()
+      - [1 Transaction](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-client.md#%EA%B2%B0%EC%A0%9C%EC%B0%BD-client-%EC%8A%B9%EC%9D%B8-%EB%AA%A8%EB%8D%B8)
+      - [2 Transaction](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EA%B2%B0%EC%A0%9C%EC%B0%BD-server-%EC%8A%B9%EC%9D%B8-%EB%AA%A8%EB%8D%B8)
   - 승인
-    - [결제]()
-    - [취소]()
-    - [망상취소 - orderId]()
-    - [거래조회 - tid]()
-    - [거래조회 - orderId]()
-    - [승인금액검증]()
+    - [결제](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%8A%B9%EC%9D%B8)
+    - [취소](https://github.com/nicepayments/nicepay-manual/blob/main/api/cancel.md#%EC%B7%A8%EC%86%8C%ED%99%98%EB%B6%88)
+    - [망상취소 - orderId](https://github.com/nicepayments/nicepay-manual/blob/main/api/cancel.md#%EB%A7%9D%EC%B7%A8%EC%86%8C)
+    - [거래조회 - tid](https://github.com/nicepayments/nicepay-manual/blob/main/api/status-transaction.md#%EA%B1%B0%EB%9E%98%EC%A1%B0%ED%9A%8Ctid-%ED%99%9C%EC%9A%A9)
+    - [거래조회 - orderId](https://github.com/nicepayments/nicepay-manual/blob/main/api/status-transaction.md#%EA%B1%B0%EB%9E%98%EC%A1%B0%ED%9A%8Corderid-%ED%99%9C%EC%9A%A9)
+    - [승인금액검증](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-client.md#%EC%8A%B9%EC%9D%B8-%EA%B8%88%EC%95%A1-%EA%B2%80%EC%A6%9D)
   - 체크아웃
     - [체크아웃 발급]()
     - [체크아웃 상태조회]()
@@ -45,22 +45,21 @@
     - [체크아웃 거래조회]()
     - [체크아웃 거래취소]()
   - 정기결제
-    - [빌키 발급]()
-    - [빌키 승인]()
-    - [빌키 삭제]()
+    - [빌키 발급](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%ED%82%A4%EB%B0%9C%EA%B8%89)
+    - [빌키 승인](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%ED%82%A4%EC%8A%B9%EC%9D%B8)
+    - [빌키 삭제](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%ED%82%A4%EC%82%AD%EC%A0%9C)
   - 웹훅 URL
     - [웹훅 등록]()
     - [웹훅 조회]()
     - [웹훅 수정]()
     - [웹훅 삭제]()
   - 웹훅
-    - [거래통보]()
+    - [거래통보](https://github.com/nicepayments/nicepay-manual/blob/main/api/hook.md)
   - 현금영수증
-    - [현금영수증 발급]()
-    - [현금영수증 조회]()
-    - [현금영수증 취소 - tid]()
-    - [현금영수증 취소 - orderId]()
+    - [현금영수증 발급](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-receipt.md#%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D-%EB%B0%9C%EA%B8%89)
+    - [현금영수증 조회](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-receipt.md#%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D-%EC%A1%B0%ED%9A%8C)
+    - [현금영수증 취소 - tid](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-receipt.md#%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D-%EC%B7%A8%EC%86%8C)
   - 정보
-    - [카드 이벤트 조회]()
-    - [카드 무이자 조회]()
-    - [약관 조회]()
+    - [카드 이벤트 조회](https://github.com/nicepayments/nicepay-manual/blob/main/api/status-event.md)
+    - [카드 무이자 조회](https://github.com/nicepayments/nicepay-manual/blob/main/api/status-interest.md)
+    - [약관 조회](https://github.com/nicepayments/nicepay-manual/blob/main/api/status-terms.md)
