@@ -82,9 +82,9 @@
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%8A%B9%EC%9D%B8">결제</a> </li>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/cancel.md#%EC%B7%A8%EC%86%8C%ED%99%98%EB%B6%88">취소</a> </li>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/cancel.md#%EB%A7%9D%EC%B7%A8%EC%86%8C">망상취소 - orderId</a> </li>
-        <li><a href="">거래조회 - tid</a> </li>
-        <li><a href="">거래조회 - orderId</a> </li>
-        <li><a href="">승인금액검증</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/status-transaction.md#%EA%B1%B0%EB%9E%98%EC%A1%B0%ED%9A%8Ctid-%ED%99%9C%EC%9A%A9">거래조회 - tid</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/status-transaction.md#%EA%B1%B0%EB%9E%98%EC%A1%B0%ED%9A%8Corderid-%ED%99%9C%EC%9A%A9">거래조회 - orderId</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-client.md#%EC%8A%B9%EC%9D%B8-%EA%B8%88%EC%95%A1-%EA%B2%80%EC%A6%9D">승인금액검증</a> </li>
     </ul>
 </details>
 
@@ -103,9 +103,9 @@
 <details>
     <summary>정기결제</summary>
     <ul>
-        <li><a href="">빌키 발급</a> </li>
-        <li><a href="">빌키 승인</a> </li>
-        <li><a href="">발키 만료</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%ED%82%A4%EB%B0%9C%EA%B8%89">빌키 발급</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%ED%82%A4%EC%8A%B9%EC%9D%B8">빌키 승인</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%ED%82%A4%EC%82%AD%EC%A0%9C">발키 만료</a> </li>
     </ul>
 </details>
 
@@ -122,25 +122,24 @@
 <details>
     <summary>웹훅</summary>
     <ul>
-        <li><a href="">웹훅 (거래통보)</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/hook.md">웹훅 (거래통보)</a> </li>
     </ul>
 </details>
 
 <details>
     <summary>현금영수증</summary>
     <ul>
-        <li><a href="">현금영수증 발급</a> </li>
-        <li><a href="">현금영수증 조회</a> </li>
-        <li><a href="">현금영수증 취소 - tid</a> </li>
-        <li><a href="">현금영수증 취소 - orderId</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-receipt.md#%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D-%EB%B0%9C%EA%B8%89">현금영수증 발급</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-receipt.md#%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D-%EC%A1%B0%ED%9A%8C">현금영수증 조회</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-receipt.md#%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D-%EC%B7%A8%EC%86%8C">현금영수증 취소 - tid</a> </li>
     </ul>
 </details>
 
 <details>
     <summary>정보</summary>
     <ul>
-        <li><a href="">카드 이벤트 조회</a> </li>
-        <li><a href="">카드 무이자 조회</a> </li>
-        <li><a href="">약관 조회</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/status-event.md">카드 이벤트 조회</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/status-interest.md">카드 무이자 조회</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/status-terms.md">약관 조회</a> </li>
     </ul>
 </details>
