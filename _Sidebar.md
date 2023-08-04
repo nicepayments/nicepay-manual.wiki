@@ -64,7 +64,7 @@
 <details>
     <summary>공통</summary>
     <ul>
-        <li><a href="">토큰발급</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-access-token.md">토큰발급</a> </li>
     </ul>
 </details>
 
