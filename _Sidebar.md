@@ -110,18 +110,12 @@
 </details>
 
 <details>
-    <summary>웹훅 URL</summary>
+    <summary>웹훅</summary>
     <ul>
         <li><a href="">웹훅 등록</a> </li>
         <li><a href="">웹훅 조회</a> </li>
         <li><a href="">웹훅 수정</a> </li>
         <li><a href="">웹훅 삭제</a> </li>
-    </ul>
-</details>
-
-<details>
-    <summary>웹훅</summary>
-    <ul>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/hook.md">웹훅 (거래통보)</a> </li>
     </ul>
 </details>
