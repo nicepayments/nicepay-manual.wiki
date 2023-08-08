@@ -91,12 +91,12 @@
 <details>
     <summary>체크아웃</summary>
     <ul>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout-create.md">체크아웃 발급</a> </li>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout-pay-and-approve.md">체크아웃 결제(1 Transaction)</a> </li>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout-expire.md">체크아웃 만료</a> </li>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout-status-retrieve.md">체크아웃 상태조회</a> </li>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout-transaction-retrieve.md">체크아웃 거래조회</a> </li>
-        <li><a href="">체크아웃 거래취소</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout/checkout-create.md">체크아웃 발급</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout/checkout-pay-and-approve.md">체크아웃 결제(1 Transaction)</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout/checkout-expire.md">체크아웃 만료</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout/checkout-status-retrieve.md">체크아웃 상태조회</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout/checkout-transaction-retrieve.md">체크아웃 거래조회</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout/checkout-transaction-cancel.md">체크아웃 거래취소</a> </li>
     </ul>
 </details>
 
