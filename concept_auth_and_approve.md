@@ -1,9 +1,9 @@
 ## 인증 및 승인에 대한 개념 이해하기
 
-- [인증 (결제창)](#인증 (결제창))
-- [승인 (결제)](#승인 (결제))
-- [인증 & 승인 구간이 분리되어 있는 이유](#인증& 승인 구간이 분리되어 있는 이유?)
-- [인증 & 승인 한번에 처리할 순 없을까?](#인증 & 승인 한번에 처리할 순 없을까?)
+- [인증 (결제창)](https://github.com/nicepayments/nicepay-manual/wiki/concept_auth_and_approve#%EC%9D%B8%EC%A6%9D-%EA%B2%B0%EC%A0%9C%EC%B0%BD)
+- [승인 (결제)](https://github.com/nicepayments/nicepay-manual/wiki/concept_auth_and_approve#%EC%8A%B9%EC%9D%B8-%EA%B2%B0%EC%A0%9C)
+- [인증 & 승인 구간이 분리되어 있는 이유](https://github.com/nicepayments/nicepay-manual/wiki/concept_auth_and_approve#%EC%9D%B8%EC%A6%9D--%EC%8A%B9%EC%9D%B8-%EA%B5%AC%EA%B0%84%EC%9D%B4-%EB%B6%84%EB%A6%AC%EB%90%98%EC%96%B4-%EC%9E%88%EB%8A%94-%EC%9D%B4%EC%9C%A0)
+- [인증 & 승인 한번에 처리할 순 없을까?](https://github.com/nicepayments/nicepay-manual/wiki/concept_auth_and_approve#%EC%9D%B8%EC%A6%9D--%EC%8A%B9%EC%9D%B8-%ED%95%9C%EB%B2%88%EC%97%90-%EC%B2%98%EB%A6%AC%ED%95%A0-%EC%88%9C-%EC%97%86%EC%9D%84%EA%B9%8C)
 
 
 가맹점 입장에서는 `결제`라는 기능을 제공하기 위해서 결제 대행사에서 제공하는 `인증` / `승인` 요청을 하나의 기능으로 개발해야 합니다.

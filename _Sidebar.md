@@ -7,8 +7,7 @@
 <details>
     <summary>인증 & 승인 개념 이해하기</summary>
     <ul>
-        <li><a href="">인증</a> </li>
-        <li><a href="">승인</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/concept_auth_and_approve">인증 & 승인 개념 이해하기</a> </li>
     </ul>
 </details>
 

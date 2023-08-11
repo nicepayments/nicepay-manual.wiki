@@ -2,7 +2,7 @@
 
 ## 공통
 
-- [인증 & 승인 개념 이해하기]()
+- [인증 & 승인 개념 이해하기](https://github.com/nicepayments/nicepay-manual/wiki/concept_auth_and_approve)
 
 ## 샌드박스 서비스
 
