@@ -2,10 +2,13 @@
 
 ### 2 Transaction 연동하기
 
-2 Transaction 연동이란, [인증 및 승인에 대한 개념 이해하기](https://github.com/nicepayments/nicepay-manual/wiki/concept_auth_and_approve)
-에서 인증, 승인 각각 가맹점이 연동하는 것을 의미합니다.
+가맹점 입장에서는 고객의 결제를 처리하기 위해 두 단계의 트랜잭션을 거쳐야 합니다. 
 
-고객의 입장에서는 주문 결제를 한번 수행하지만 가맹점 입장에서는 결제창(인증) 요청 및 응답 후, 승인 요청 및 응답으로 트랜잭션을 설계해야 합니다.
+첫째, 고객의 결제 수단이 유효한지 확인하는 **'인증' 단계**, 그리고 둘째, 실제 금액을 이체하는 **'승인' 단계**로 구성됩니다. 
+
+이 두 단계를 성공적으로 거치면 고객의 결제가 완료되며, 가맹점은 판매된 상품에 대한 금액을 받게 됩니다.
+
+이를 2 Transaction 결제 방식이라 정의합니다. 
 
 ### API 키 준비
 
@@ -13,9 +16,9 @@
 
 ### 인증(결제창) 요청
 
-- [2 Transaction 인증 요청](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9A%94%EC%B2%AD-%EB%AA%85%EC%84%B8)
+- [2 Transaction 인증 요청 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9A%94%EC%B2%AD-%EB%AA%85%EC%84%B8)
 
-- 결제창 JS SDK 삽입
+> 결제창 JS SDK 삽입
 
 ```html
 
@@ -25,7 +28,7 @@
 - (1): `https://pay.nicepay.co.kr/v1/js/`
     - 가맹점이 결제창을 일관되고 효율적으로 사용할 수 있도록 정의한 JS SDK
 
-- 결제창 JS 호출 코드
+> 결제창 JS 호출 코드
 
 ```html
 
@@ -74,8 +77,9 @@
 
 ### 인증 응답
 
-- 인증 응답 명세
-    - [2 Transaction 인증 응답](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9D%91%EB%8B%B5-%EB%AA%85%EC%84%B8-server-%EC%8A%B9%EC%9D%B8-%EB%AA%A8%EB%8D%B8)
+> 인증 응답 명세
+
+- [2 Transaction 인증 응답](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9D%91%EB%8B%B5-%EB%AA%85%EC%84%B8-server-%EC%8A%B9%EC%9D%B8-%EB%AA%A8%EB%8D%B8)
 
 인증 요청이 정상적인 처리가 되었다면 인증 요청시 `returnUrl` 필드에 기입한 URL로 인증에 대한 응답 결과를 받을 수 있습니다.
 
@@ -111,7 +115,7 @@ signature: {{hex(sha256(authToken + clientId + amount + secretKey}}     // (3)
 
 - [2 Transaction 승인 요청](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9A%94%EC%B2%AD-%EB%AA%85%EC%84%B8-1)
 
-- 승인 요청 curl
+> 승인 요청 curl
 
 ```bash
 curl -request POST 
@@ -137,13 +141,13 @@ curl -request POST
 
 #### Token 만들기
 
-- Terminal에서 base64 인코딩하기
+> Terminal에서 base64 인코딩하기
 
 ```bash
 echo -n 'clientId:secretKey' | base64
 ```
 
-- Windows powerShell을 이용한 인코딩
+> Windows powerShell을 이용한 인코딩
 
 ```bash
 powershell "[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('clientId:secretKey'))"
