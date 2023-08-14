@@ -21,6 +21,14 @@
     </ul>
 </details>
 
+<details>
+    <summary>인증 & 승인 서비스 연동하기</summary>
+    <ul>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/sandbox-2transaction">2Transaction 연동 (basic 인증)</a> </li>
+        <li><a href="">1Transaction 연동</a> </li>
+    </ul>
+</details>
+
 
 <h1>운영 서비스</h1>
 
