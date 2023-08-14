@@ -18,7 +18,7 @@
 
 - [2 Transaction 인증 요청 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9A%94%EC%B2%AD-%EB%AA%85%EC%84%B8)
 
-> 결제창 JS SDK 삽입
+> **결제창 JS SDK 삽입**
 
 ```html
 
@@ -28,7 +28,7 @@
 - (1): `https://pay.nicepay.co.kr/v1/js/`
     - 가맹점이 결제창을 일관되고 효율적으로 사용할 수 있도록 정의한 JS SDK
 
-> 결제창 JS 호출 코드
+> **결제창 JS 호출 코드**
 
 ```html
 
@@ -62,9 +62,9 @@
     - 가맹점에서 판매하는 상품 금액
 - (6): `returnUrl: 'http://localhost:4567/serverAuth'`
     - 가맹점에서 인증에 대한 응답 결과를 반환 받을 URL
-    - [2 Transaction 인증 응답](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9D%91%EB%8B%B5-%EB%AA%85%EC%84%B8-server-%EC%8A%B9%EC%9D%B8-%EB%AA%A8%EB%8D%B8)
+    - [2 Transaction 인증 응답 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9D%91%EB%8B%B5-%EB%AA%85%EC%84%B8-server-%EC%8A%B9%EC%9D%B8-%EB%AA%A8%EB%8D%B8)
 
-> 인증 요청에 대한 F&Q
+> **인증 요청에 대한 F&Q**
 
 <details>
     <summary>Q1. [P006]. clientId가 유효하지 않습니다.(GID 획득 실패)</summary>
@@ -77,9 +77,7 @@
 
 ### 인증 응답
 
-> 인증 응답 명세
-
-- [2 Transaction 인증 응답](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9D%91%EB%8B%B5-%EB%AA%85%EC%84%B8-server-%EC%8A%B9%EC%9D%B8-%EB%AA%A8%EB%8D%B8)
+- [2 Transaction 인증 응답 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9D%91%EB%8B%B5-%EB%AA%85%EC%84%B8-server-%EC%8A%B9%EC%9D%B8-%EB%AA%A8%EB%8D%B8)
 
 인증 요청이 정상적인 처리가 되었다면 인증 요청시 `returnUrl` 필드에 기입한 URL로 인증에 대한 응답 결과를 받을 수 있습니다.
 
@@ -113,18 +111,18 @@ signature: {{hex(sha256(authToken + clientId + amount + secretKey}}     // (3)
 
 ### 승인 요청
 
-- [2 Transaction 승인 요청](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9A%94%EC%B2%AD-%EB%AA%85%EC%84%B8-1)
+- [2 Transaction 승인 요청 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9A%94%EC%B2%AD-%EB%AA%85%EC%84%B8-1)
 
-> 승인 요청 curl
+> **승인 요청 curl**
 
 ```bash
 curl -request POST 
---url 'https://api.nicepay.co.kr/v1/payments/{tid}' \   # (1)
+--url 'https://api.nicepay.co.kr/v1/payments/{tid}' \                  # (1)
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
---header 'Authorization: Basic {base64(clientId:secretKey)}' \                  # (2)
+--header 'Authorization: Basic {base64(clientId:secretKey)}' \         # (2)
 --data '{
-  "amount": 1004                                                          # (3)
+  "amount": 1004                                                       # (3)
 }'
 ```
 
@@ -141,13 +139,13 @@ curl -request POST
 
 #### Token 만들기
 
-> Terminal에서 base64 인코딩하기
+> **Terminal에서 base64 인코딩하기**
 
 ```bash
 echo -n 'clientId:secretKey' | base64
 ```
 
-> Windows powerShell을 이용한 인코딩
+> **Windows PowerShell을 이용한 인코딩**
 
 ```bash
 powershell "[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('clientId:secretKey'))"
@@ -157,4 +155,57 @@ powershell "[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('clientId:s
 
 - [2 Transaction 승인 응답](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9D%91%EB%8B%B5-%EB%AA%85%EC%84%B8)
 
+승인 응답은 결제 과정 중에서 고객의 카드사에 의해 특정 금액의 결제가 허가되었음을 나타내는 메시지입니다.
 
+가맹점은 실시간으로 응답 받아볼 수도 있고, 동시에 결제수단에 대한 웹훅 URL을 등록하였을 경우, 웹훅을 통해 결제통보를 서버로 전달받을 수 있습니다.
+
+웹훅을 통해 결제통보를 받는 경우, 별도의 응답이 해당 URL로 전송되어, 가맹점은 결제처리에 대한 추가적인 검증을 진행할 수 있습니다.
+
+```json
+{
+  "resultCode": "0000",
+  "resultMsg": "정상 처리되었습니다.",
+  "tid": "{{tid}}",
+  "cancelledTid": null,
+  "orderId": "{{unique_orderId}",
+  "ediDate": "2023-08-14T17:07:28.021+0900",
+  "signature": "{{hex(sha256(tid + amount + ediDate+ SecretKey))}}",
+  "status": "paid",
+  "paidAt": "2023-08-14T17:07:27.000+0900",
+  "failedAt": "0",
+  "cancelledAt": "0",
+  "payMethod": "card",
+  "amount": 1004,
+  "balanceAmt": 1004,
+  "goodsName": "상품명",
+  "mallReserved": null,
+  "useEscrow": false,
+  "currency": "KRW",
+  "channel": "pc",
+  "approveNo": "000000",
+  "buyerName": null,
+  "buyerTel": null,
+  "buyerEmail": null,
+  "receiptUrl": "https://npg.nicepay.co.kr/issue/IssueLoader.do?type=0&innerWin=Y&TID={{tid}}",
+  "mallUserId": null,
+  "issuedCashReceipt": false,
+  "coupon": null,
+  "card": {
+    "cardCode": "04",
+    "cardName": "삼성",
+    "cardNum": "123412******1234",
+    "cardQuota": 0,
+    "isInterestFree": false,
+    "cardType": "credit",
+    "canPartCancel": true,
+    "acquCardCode": "04",
+    "acquCardName": "삼성"
+  },
+  "vbank": null,
+  "bank": null,
+  "cellphone": null,
+  "cancels": null,
+  "cashReceipts": null,
+  "messageSource": "nicepay"
+}
+```
