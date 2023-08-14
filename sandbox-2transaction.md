@@ -155,11 +155,15 @@ powershell "[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('clientId:s
 
 - [2 Transaction 승인 응답](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9D%91%EB%8B%B5-%EB%AA%85%EC%84%B8)
 
+> **승인 응답에 대한 설명**
+
 승인 응답은 결제 과정 중에서 고객의 카드사에 의해 특정 금액의 결제가 허가되었음을 나타내는 메시지입니다.
 
 가맹점은 실시간으로 응답 받아볼 수도 있고, 동시에 결제수단에 대한 웹훅 URL을 등록하였을 경우, 웹훅을 통해 결제통보를 서버로 전달받을 수 있습니다.
 
 웹훅을 통해 결제통보를 받는 경우, 별도의 응답이 해당 URL로 전송되어, 가맹점은 결제처리에 대한 추가적인 검증을 진행할 수 있습니다.
+
+> **샌드박스 승인 응답 데이터**
 
 ```json
 {
