@@ -35,7 +35,7 @@
 <details>
     <summary>이용가능 서비스</summary>
     <ul>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/real_payments_auth">인증</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/%EC%9A%B4%EC%98%81-%EA%B2%B0%EC%A0%9C%EC%B0%BD">인증</a> </li>
         <li><a href="">승인 및 API</a> </li>
     </ul>
 </details>
