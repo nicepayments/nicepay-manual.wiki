@@ -30,6 +30,8 @@
 
 ## 웹뷰 연동하기
 
+- 웹뷰 연동을 위한 3rd Party Scheme
+  - [appScheme 리스트](https://github.com/nicepayments/nicepay-manual/wiki/app-scheme)
 
 ## API 명세서
 
