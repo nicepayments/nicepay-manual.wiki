@@ -11,7 +11,7 @@
     - [샌드박스 API](https://github.com/nicepayments/nicepay-manual/wiki/%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4-API)
 - 인증 & 승인 서비스 연동하기
     - [2transaction 연동 (basic 인증)](https://github.com/nicepayments/nicepay-manual/wiki/sandbox-2transaction)
-    - [1transaction 연동]()
+    - [1transaction 연동](https://github.com/nicepayments/nicepay-manual/wiki/sandbox-1transaction)
 
 ## 운영 서비스
 
