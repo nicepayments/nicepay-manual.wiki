@@ -20,7 +20,7 @@
     - [API](https://github.com/nicepayments/nicepay-manual/wiki/%EC%9A%B4%EC%98%81-API)
 - 인증 & 승인 서비스 연동하기
     - [2transaction 연동 (basic 인증)]()
-    - [1transaction 연동]()
+    - [1transaction 연동](https://github.com/nicepayments/nicepay-manual/wiki/real-1transaction)
 - 정기결제 연동하기
     - [정기결제 시나리오]()
 - 웹훅 연동하기

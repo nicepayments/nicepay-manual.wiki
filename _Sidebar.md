@@ -41,10 +41,10 @@
 </details>
 
 <details>
-    <summary>인증 & 승인</summary>
+    <summary>인증 & 승인 서비스 연동하기</summary>
     <ul>
-        <li><a href="">인증(결제창) 호출</a> </li>
-        <li><a href="">승인 요청</a> </li>
+        <li><a href="">2Transaction 연동 (basic 인증)</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/real-1transaction">1Transaction 연동</a> </li>
     </ul>
 </details>
 
