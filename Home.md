@@ -19,7 +19,7 @@
     - [결제창](https://github.com/nicepayments/nicepay-manual/wiki/%EC%9A%B4%EC%98%81-%EA%B2%B0%EC%A0%9C%EC%B0%BD)
     - [API](https://github.com/nicepayments/nicepay-manual/wiki/%EC%9A%B4%EC%98%81-API)
 - 인증 & 승인 서비스 연동하기
-    - [2transaction 연동 (basic 인증)]()
+    - [2transaction 연동 (basic 인증)](https://github.com/nicepayments/nicepay-manual/wiki/real-2transaction)
     - [1transaction 연동](https://github.com/nicepayments/nicepay-manual/wiki/real-1transaction)
 - 정기결제 연동하기
     - [정기결제 시나리오]()
