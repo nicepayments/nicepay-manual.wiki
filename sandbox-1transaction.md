@@ -54,7 +54,7 @@
 <script>
     function serverAuth() {
         AUTHNICE.requestPay({                               // (1) 나이스페이먼츠 결제창 호출 함수
-            clientId: 'S1_xxx',                             // (2) 가맹점 샌드박스 2Transaction(Server 승인 & basic 인증)
+            clientId: 'S1_xxx',                             // (2) 가맹점 샌드박스 환경 1Transaction(Client 승인 & basic 인증)
             method: 'card',                                 // (3) 고객 결제 수단
             orderId: 'your-unique-orderid',                 // (4) 가맹점 고유 주문정보
             amount: 1004,                                   // (5) 가맹점 상품 금액
@@ -71,7 +71,7 @@
     - 가맹점 테스트 상점의 key 정보에서 발급 받은 clientId
 - (3): `method: 'card'`
     - 고객이 선택한 결제 수단
-    - [샌드박스에서 제공하는 인증 결제창 결제수단](https://github.com/nicepayments/nicepay-manual/wiki/%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4-%EA%B2%B0%EC%A0%9C%EC%B0%BD)
+    - [샌드박스 환경에서 제공하는 인증 결제창 결제수단](https://github.com/nicepayments/nicepay-manual/wiki/%EC%83%8C%EB%93%9C%EB%B0%95%EC%8A%A4-%EA%B2%B0%EC%A0%9C%EC%B0%BD)
 - (4): `orderId: 'your-unique-orderid'`
     - 가맹점 고유 주문정보
     - 나이스페이먼츠에서 가맹점이 요청한 결제 요청이 중복처리가 되지 않도록 검증
@@ -137,15 +137,15 @@
   "issuedCashReceipt": false,
   "coupon": null,
   "card": {
-    "cardCode": "04",
-    "cardName": "삼성",
-    "cardNum": "123412******1234",
+    "cardCode": "{{카드사코드}}",
+    "cardName": "{{카드사}}",
+    "cardNum": "{{신용카드 번호}}", // PCI-DSS 앞 6자리, 뒤 4자리 외 마스킹 처리
     "cardQuota": 0,
     "isInterestFree": false,
     "cardType": "credit",
     "canPartCancel": true,
-    "acquCardCode": "04",
-    "acquCardName": "삼성"
+    "acquCardCode": "{{매입사 코드}}",
+    "acquCardName": "{{매입사 명}}"
   },
   "vbank": null,
   "bank": null,
