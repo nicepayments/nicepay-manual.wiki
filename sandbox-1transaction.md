@@ -136,16 +136,16 @@
   "mallUserId": null,
   "issuedCashReceipt": false,
   "coupon": null,
-  "card": {
-    "cardCode": "{{카드사코드}}",
-    "cardName": "{{카드사}}",
-    "cardNum": "{{신용카드 번호}}", // PCI-DSS 앞 6자리, 뒤 4자리 외 마스킹 처리
+  "card": { // 샌드박스의 경우 신용카드 거래의 경우, 아래 정보가 고정적으로 응답됩니다. 
+    "cardCode": "04",
+    "cardName": "삼성",
+    "cardNum": "123412******1234",
     "cardQuota": 0,
     "isInterestFree": false,
     "cardType": "credit",
     "canPartCancel": true,
-    "acquCardCode": "{{매입사 코드}}",
-    "acquCardName": "{{매입사 명}}"
+    "acquCardCode": "04",
+    "acquCardName": "삼성"
   },
   "vbank": null,
   "bank": null,

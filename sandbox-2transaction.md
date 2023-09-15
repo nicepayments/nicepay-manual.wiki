@@ -194,7 +194,7 @@ powershell "[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('clientId:s
   "mallUserId": null,
   "issuedCashReceipt": false,
   "coupon": null,
-  "card": {
+  "card": { // 샌드박스의 경우 신용카드 거래의 경우, 아래 정보가 고정적으로 응답됩니다.
     "cardCode": "04",
     "cardName": "삼성",
     "cardNum": "123412******1234",
