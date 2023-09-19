@@ -51,7 +51,7 @@
 <details>
     <summary>정기결제</summary>
     <ul>
-        <li><a href="">정기결제 서비스</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/subscribe-concept">정기결제 서비스</a> </li>
         <li><a href="">정기결제 연동 시나리오</a> </li>
     </ul>
 </details>
