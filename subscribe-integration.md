@@ -41,6 +41,8 @@ curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/regist'         # (1) 빌�
   - 암호화 알고리즘을 사용하여 만든 encData로 빌키 발급을 요청하려고 할 때, 나이스페이먼츠에 encData를 어떤 방식으로 만들었는지를 전달하는 필드 값
   - encMode 필드의 값을 설정하지 않는 경우, 나이스페이먼츠는 AES128 알고리즘 방식이라 판단하고 검증하고, A2로 설정하는 경우 AES256 알고리즘 방식이라 판단하고 검증
 
+---
+
 #### encData 구현 방식 (AES128, AES256)
 
 - [encData 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#encdata-%ED%95%84%EB%93%9C-%EC%83%81%EC%84%B8)
@@ -69,7 +71,7 @@ curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/regist'         # (1) 빌�
 - 암호화결과 : `6ecfe97e521bc67c3053d74a9dbdba53033d343fc9e8e38e730964b22ef2e4a59607171b00a9da977141b3f79fffa1e80a16c08bc58666b479f554a966a363414347e62f2621f8df220c7a4a545592d0`
 ```
 
-> **encData 대한 F&Q**
+> **빌키 발급 API 대한 F&Q**
 
 <details>
     <summary>Q1. PKCS7 전자서명 검증 실패</summary>
