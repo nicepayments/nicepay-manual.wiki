@@ -69,48 +69,15 @@ curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/regist'         # (1) 빌�
 - 암호화결과 : `6ecfe97e521bc67c3053d74a9dbdba53033d343fc9e8e38e730964b22ef2e4a59607171b00a9da977141b3f79fffa1e80a16c08bc58666b479f554a966a363414347e62f2621f8df220c7a4a545592d0`
 ```
 
-#### 빌링키의 특징
+> **encData 대한 F&Q**
 
-1개의 결제수단으로 N개의 빌링키가 생성될 수 있으며, 만료처리가 되지 않은 빌키는 모두 사용가능합니다.
+<details>
+    <summary>Q1. PKCS7 전자서명 검증 실패</summary>
+    <div>
+        A. 결제정보를 암호화 하기 위한 알고리즘이 잘못되었음을 나타냅니다.
+    </div>
+</details>
 
-#### 빌키 발급 코드
-
-- [빌키 발급 테스트 코드 (with SpringBoot)](https://github.com/nicepayments/nicepay-springboot/blob/01f5440b70bc2608680c8bcde2e26fa25d974e41/untact-test-sample/src/test/java/kr/co/nicepay/untact/subscribe/SubscribeCommandClientTest.java#L48)
-
-빌키 발급을 위한 요청 명세를 `SubscribePaymentsReq`라 정의하고, `orderId(주문ID)`, `creditCard(신용카드)`를 포함하여
-
-`Pair<Integer, SubscribeCreatePgRes> issueResponse = subscribeCommandClient.issue(subscribeCreatePgReq);`를 통해 발급요청 후 반환
-타입으로 HttpStatus code, `SubscribeCreatePgRes`라는 빌키 발급 응답 명세를 받도록 하였습니다.
-
-```java
-
-@DisplayName("정기결제 시나리오 테스트")
-@TestInstance(PER_CLASS)
-@TestMethodOrder(value = MethodOrderer.OrderAnnotation.class)
-class SubscribeCommandClientTest extends CardInfTest {
-
-    @Order(1)
-    @DisplayName("정기결제 빌키발급 테스트")
-    @Test
-    void issueBillingTest() {
-        // given
-        // ...
-
-        SubscribeCreatePgReq subscribeCreatePgReq =
-                new SubscribeCreatePgReq.Builder(
-                        orderId                                         /* 주문정보 ID */
-                        , creditCard()                                  /* 테스트용 카드정보 */)
-                        .returnCharSet(StandardCharsets.UTF_8.name())   /* 캐릭터셋(charset) */
-                        .build();
-
-        // when
-        Pair<Integer, SubscribeCreatePgRes> issueResponse = subscribeCommandClient.issue(subscribeCreatePgReq); /* 빌키 발급 요청 */
-
-        // then
-        // ...
-    }
-}
-```
 
 ### 빌키 승인
 
