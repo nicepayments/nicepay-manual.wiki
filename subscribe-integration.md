@@ -102,6 +102,7 @@ curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/regist'         # (1) 빌�
     </div>
 </details>
 
+---
 
 ### 빌키 승인
 
@@ -198,6 +199,8 @@ curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{bid}/payments
 - (3): `"card": {카드 정보}`
     - 카드 정보
     - 카드번호(cardNum)는 앞 6자리와 뒤 4자리를 제외한 나머지를 *로 마스킹 처리됩니다.
+
+---
 
 ### 빌키 삭제
 
