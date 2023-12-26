@@ -32,6 +32,7 @@
 
 <details>
     <summary>Q1. "Message: HTTP response body에 'OK' 문자열을 응답해주세요." 라는 응답을 받습니다.</summary>
+    <p>
     <div>
         A. 나이스페이먼츠가 요청하는 웹훅 endpoint 명세에 부합한지 확인해주세요. <br/>
         특히 응답 시 `Content-Type`이 `application/json`이 아닌 <strong>Content-type: text/html</strong> 타입에 `OK` 문자열로 응답하어야 합니다.  <br/>
