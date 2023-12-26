@@ -2,6 +2,13 @@
 
 ## 정기결제 서비스 연동
 
+나이스페이먼츠 for StartUp 서비스는 가맹점의 정기결제 서비스를 위해 세 가지 API를 제공하고 있습니다.
+
+1. 빌키 발급 
+2. 빌키 승인
+3. 빌키 삭제
+
+
 ### 빌키 발급
 
 - [빌키 발급 API 요청 명세](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EC%9A%94%EC%B2%AD-%EB%AA%85%EC%84%B8-body)
@@ -17,13 +24,13 @@
 - [약관 조회](https://github.com/nicepayments/nicepay-manual/blob/main/api/status-terms.md)
 
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/regist'         # (1) 빌키발급을 위한 endpoint
+curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/regist'  # (1) 빌키발급을 위한 endpoint
 -H 'Content-Type: application/json' 
 -H 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBiZjM5...' 
 -D '{
-	"encData":"{암호화된 결제정보 데이터}"                           # (2) 결제정보 암호화 AES128 or AES256
-	, "orderId":"{상점 거래 고유번호}"                               # (3) 결제 요청이 중복으로 발생하지 않도록 가맹점에서 생성하는 유니크한 ID
-	, "encMode":"{null or A2}" # null: AES128, A2: AES256            # (4) 암호화 모드 (null: AES128, A2: AES256)
+	"encData":"{암호화된 결제정보 데이터}"  # (2) 결제정보 암호화 AES128 or AES256
+	, "orderId":"{상점 거래 고유번호}"   # (3) 결제 요청이 중복으로 발생하지 않도록 가맹점에서 생성하는 유니크한 ID
+	, "encMode":"{null or A2}" # null: AES128, A2: AES256   # (4) 암호화 모드 (null: AES128, A2: AES256)
 }'
 ```
 
@@ -51,7 +58,7 @@ curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/regist'         # (1) 빌�
   "resultMsg": "정상 처리되었습니다.",
   "tid": "{나이스페이먼츠가 발급한 빌키 발급에 대한 TransactionId}",
   "orderId": "{가맹점 주문 고유 식별자}",
-  "bid": "BIKY{나이스페이먼츠가 발급한 빌키}",                       # (1) 빌키 발급 성공시 발급된 빌키(해당 키를 통해 빌키 승인 요청이 가능합니다.)
+  "bid": "BIKY{나이스페이먼츠가 발급한 빌키}",  # (1) 빌키 발급 성공시 발급된 빌키(해당 키를 통해 빌키 승인 요청이 가능합니다.)
   "authDate": "2023-12-26T00:00:00.000+0900",
   "cardCode": "06",
   "cardName": "[신한]",
@@ -113,15 +120,15 @@ curl -X POST 'https://api.nicepay.co.kr/v1/subscribe/regist'         # (1) 빌�
 [빌키 발급](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-발급)을 통해 발급 받은 BID를 통해 빌키 승인을 요청합니다.
 
 ```bash
-curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{bid}/payments'   # (1) 빌키 승인을 위한 endpoint
+curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{bid}/payments' # (1) 빌키 승인을 위한 endpoint
 --header 'Content-Type: application/json' 
 --header 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' 
 --data '{
-	"orderId":"{가맹점의 API 요청 식별자}"                                           # (2) 가맹점에서 빌키 승인 요청을 위한 고유 요청 식별자
+	"orderId":"{가맹점의 API 요청 식별자}" # (2) 가맹점에서 빌키 승인 요청을 위한 고유 요청 식별자
 	,"amount":1004
 	,"goodsName":"정기결제 상품"
-	,"cardQuota":0                                                                   # (3) 할부개월수 (0: 일시불, 01~12: 개월수)
-	,"useShopInterest":false                                                         # (4) 상점 분담 무이자 설정 여부 (true: 무이자 , false: 유이자)
+	,"cardQuota":0            # (3) 할부개월수 (0: 일시불, 01~12: 개월수)
+	,"useShopInterest":false  # (4) 상점 분담 무이자 설정 여부 (true: 무이자 , false: 유이자)
 }'
 ```
 
@@ -147,9 +154,9 @@ curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{bid}/payments
 {
   "resultCode": "0000",
   "resultMsg": "정상 처리되었습니다.",
-  "tid": "{나이스페이먼츠가 발급한 빌키 승인에 대한 TransactionId}",                  # (1) 빌키 승인 성공시 발급된 TransactionId
+  "tid": "{나이스페이먼츠가 발급한 빌키 승인에 대한 TransactionId}", # (1) 빌키 승인 성공시 발급된 TransactionId
   "cancelledTid": null,
-  "orderId": "{가맹점의 API 요청 식별자}",                                            # (2) 가맹점에서 빌키 승인 요청을 위한 고유 요청 식별자
+  "orderId": "{가맹점의 API 요청 식별자}", # (2) 가맹점에서 빌키 승인 요청을 위한 고유 요청 식별자
   "ediDate": "2023-12-26T10:53:30.151+0900",
   "signature": "{데이터 검증을 위한 시그니처 정보}",
   "status": "paid",
@@ -174,7 +181,7 @@ curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{bid}/payments
   "coupon": {
     "couponAmt": 0
   },
-  "card": {                                                                            # (3) 카드 정보
+  "card": { # (3) 카드 정보
     "cardCode": "06",
     "cardName": "신한",
     "cardNum": "123456******1234",
@@ -215,7 +222,7 @@ curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/BIKY{나이스
 --header 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' \
 --header 'Content-Type: application/json' \
 --data '{
-  "orderId":"{가맹점의 API 요청 식별자}",                                                                     # (2) 가맹점에서 빌키삭제 요청을 위한 고유 요청 식별자 (signData 생성을 위해 필수 값)
+  "orderId":"{가맹점의 API 요청 식별자}", # (2) 가맹점에서 빌키삭제 요청을 위한 고유 요청 식별자 (signData 생성을 위해 필수 값)
   "returnCharSet":"UTF-8"
 }'
 ```
