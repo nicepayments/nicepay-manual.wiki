@@ -26,3 +26,16 @@
 ### 웹훅 URL 등록 방법
 
 - [웹훅 URL등록](https://github.com/nicepayments/nicepay-manual/blob/main/api/hook.md#웹훅)
+
+
+> **웹훅 URL 등록에 대한 F&Q**
+
+<details>
+    <summary>Q1. "Message: HTTP response body에 'OK' 문자열을 응답해주세요." 라는 응답을 받습니다.</summary>
+    <div>
+        A. 나이스페이먼츠가 요청하는 웹훅 endpoint 명세에 부합한지 확인해주세요. <br/>
+        특히 응답 시 `Content-Type`이 `application/json`이 아닌 <strong>Content-type: text/html</strong> 타입에 `OK` 문자열로 응답하어야 합니다.  
+        <a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/hook.md#결제통보-요청-명세-nicepayment---merchant">결제통보 요청 명세</a>
+        <a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/hook.md#결제통보-응답-명세--merchant---nicepayment">결제통보 응답 명세</a>
+    </div>
+</details>
