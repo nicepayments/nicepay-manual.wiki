@@ -25,9 +25,7 @@
     - [정기결제 시나리오](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-concept)
     - [정기결제 연동](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration)
 - 웹훅 연동하기
-    - [결제수단 웹훅 URL 등록하기]()
-    - [웹훅 테스트]()
-    - [웹훅 시나리오]()
+    - [결제수단 웹훅 URL 등록하기](https://github.com/nicepayments/nicepay-manual/wiki/webhook-url-regist)
 
 ## 웹뷰 연동하기
 
