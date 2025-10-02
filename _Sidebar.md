@@ -96,7 +96,7 @@
 </details>
 
 <details>
-    <summary>체크아웃</summary>
+    <summary>체크아웃(출시 전)</summary>
     <ul>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout/checkout-create.md">체크아웃 발급</a> </li>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout/checkout-pay-and-approve.md">체크아웃 결제(1 Transaction)</a> </li>
