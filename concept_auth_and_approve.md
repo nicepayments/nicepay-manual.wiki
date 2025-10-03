@@ -1,117 +1,104 @@
-## 인증 및 승인에 대한 개념 이해하기
+# 인증 & 승인 개념 가이드
 
-- [인증 (결제창)](https://github.com/nicepayments/nicepay-manual/wiki/concept_auth_and_approve#%EC%9D%B8%EC%A6%9D-%EA%B2%B0%EC%A0%9C%EC%B0%BD)
-- [승인 (결제)](https://github.com/nicepayments/nicepay-manual/wiki/concept_auth_and_approve#%EC%8A%B9%EC%9D%B8-%EA%B2%B0%EC%A0%9C)
-- [인증 & 승인 구간이 분리되어 있는 이유](https://github.com/nicepayments/nicepay-manual/wiki/concept_auth_and_approve#%EC%9D%B8%EC%A6%9D--%EC%8A%B9%EC%9D%B8-%EA%B5%AC%EA%B0%84%EC%9D%B4-%EB%B6%84%EB%A6%AC%EB%90%98%EC%96%B4-%EC%9E%88%EB%8A%94-%EC%9D%B4%EC%9C%A0)
-- [인증 & 승인 한번에 처리할 순 없을까?](https://github.com/nicepayments/nicepay-manual/wiki/concept_auth_and_approve#%EC%9D%B8%EC%A6%9D--%EC%8A%B9%EC%9D%B8-%ED%95%9C%EB%B2%88%EC%97%90-%EC%B2%98%EB%A6%AC%ED%95%A0-%EC%88%9C-%EC%97%86%EC%9D%84%EA%B9%8C)
-
-
-가맹점 입장에서는 `결제`라는 기능을 제공하기 위해서 결제 대행사에서 제공하는 `인증` / `승인` 요청을 하나의 기능으로 개발해야 합니다.
-
-### 인증 (결제창)
-
-**가맹점**에서 상품 또는 서비스를 판매할 때, **고객**은 `결제창을 통해 결제수단과 금액을 입력`합니다. 가맹점은 이 정보를 **결제대행사**에게 보냅니다.
-
-결제대행사는 카드사와 협력하여 고객의 결제수단이 유효한지 확인한 후, 그 결과를 가맹점에 알려줍니다. 이때, 나이스페이먼츠 같은 결제대행사는 가맹점이 미리 지정한 returnUrl로 인증 결과를 보냅니다.
-
-가맹점은 이 인증 결과를 받아서 다음 단계인 결제 승인 과정을 진행하거나, 만약 인증에 실패했다면 적절한 처리를 하게 됩니다.
-
-이러한 인증 과정은 가맹점에서 이루어지는 결제가 올바르고 안전하게 진행될 수 있도록 중요한 역할을 하며, 고객의 결제수단의 유효성을 확인하는 중간 단계로 볼 수 있습니다.
-
-- [인증(2transaction) 명세](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EA%B2%B0%EC%A0%9C%EC%B0%BD-server-%EC%8A%B9%EC%9D%B8-%EB%AA%A8%EB%8D%B8)
-
-### 승인 (결제)
-
-인증 과정이 성공적으로 완료되면, 가맹점은 다음 단계인 승인 구간으로 넘어갑니다. 이 단계는 고객의 결제를 최종 확정하는 단계로, 카드사 또는 은행에게 실제 결제 금액을 청구하는 과정을 포함합니다.
-
-가맹점에서는 고객의 결제 정보와 금액을 카드사 측으로 전달하며, "이 거래를 승인해주세요"라고 요청하게 됩니다. 카드사나 은행은 이 요청을 받고 고객의 계좌에서 결제 금액을 빼내는 작업을 시작합니다.
-
-이렇게 승인 과정은 고객의 결제수단이 유효하다는 것을 확인한 인증 단계 다음에 이루어지며, 실제로 결제 금액이 고객의 계좌에서 빠져나가는 구간입니다.
-
-간단하게 말하자면, 인증은 "이 카드나 계좌는 사용할 수 있는 건가요?"라고 묻는 단계고, 승인은 "그럼 이제 이 카드나 계좌에서 돈을 빼도 되겠네요!"라고 결정하는 단계라고 볼 수 있습니다. 
-
-가맹점에서는 이 승인 단계를 통해 거래가 성립되고, 고객의 결제가 완료하는 것으로 이해할 수 있습니다.
-
-
-- [승인 API 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%8A%B9%EC%9D%B8)
-
-
-### 인증 & 승인 구간이 분리되어 있는 이유?
-
-인증과 승인이라는 개념 및 기능을 구분하여 제공함으로써 얻는 이점은 다음과 같습니다.
-
-> 보안 강화
-
-고객이 카드 정보를 입력하면 가맹점은 이 정보가 올바른지 확인하기 위해 결제 대행사나 카드사와 협력하여 고객의 결제수단의 유효성을 확인합니다.
-만약 중간에 공격자가 정보를 가로채 고객의 정보를 도용하려고 해도, 그 정보만으로는 실제 결제를 완료할 수 없게 됩니다.
-즉, 정보만 확인하는 단계와 실제 돈을 뺄 수 있는 단계를 따로 두어 가맹점과 고객의 보안을 더욱 강화할 수 있습니다.
-
-
-> 효율성 및 유연성
-
-고객 입장에서 결제 과정에서 언제든지 결제를 변경하거나 취소할 수 있는 유연성을 제공합니다.
-실제 금액 청구가 이루어지지 않았으므로, 거래 변경이나 취소가 더 쉽고 빠릅니다. ex) 정기결제
-
-가맹점 입장에서 실제 결제를 진행하기 전에 카드의 유효성을 미리 확인할 수 있어, 불필요한 승인 요청을 줄일 수 있습니다.
-또, 인증 단계에서의 문제와 승인 단계에서의 문제를 따로 다루어, 문제 해결이 더 쉽고 명확하게 관리할 수 있습니다.
-
-
-> 거래의 정확성 확인
-
-인증 단계에서 결제 수단의 유효성을 확인하고, 승인 단계에서 실제 금액을 청구하기 전에 거래 내용을 재확인함으로써, 잘못된 금액 또는 결제 정보의 처리를 방지합니다.
-이를 통해 거래의 정확성과 신뢰성을 보장할 수 있습니다.
-
-ex) 각 응답 명세의 signature 필드 검증
-
-### 인증 & 승인 한번에 처리할 순 없을까?
-
-'1transaction' 서비스는 결제 과정에서 인증과 승인을 하나의 거래로 처리하는 방식입니다. 고객이 결제를 요청하면, 가맹점은 나이스페이먼츠 측으로 결제창을 호출만 하면 됩니다.
-나이스페이먼츠는 인증과 승인 처리를 모두 한 번에 처리한 후, 그 결과를 가맹점에게 반환합니다.
-
-이 서비스의 가장 큰 장점은 연동의 간편함입니다. 가맹점은 복잡한 인증과 승인 과정을 따로 처리할 필요 없이, 단일 요청으로 결제를 완료할 수 있습니다.
-
-> 주의해야 할 사항
-
-하지만 이런 간편함은 일부 주의해야 할 점들을 수반합니다.
-
-1. 서버간 통신의 안전성
-
-나이스페이먼츠 forStartup에서 인증 & 승인을 하나의 거래로 처리하여 해당 결과를 반환하기 때문에 
-가맹점의 네트워크 환경으로 인하여 Read Timeout이 발생하는 경우, 어떠한 사유에서 응답을 받지 못했는지 알 수 없습니다.
-
-이를 위해 실시간 웹훅 서비스를 함께 제공하고 있습니다. 해당 결제수단의 웹훅 URL을 등록하여 결제결과를 응답받아 진행할 수 있습니다.
-
-- [웹훅 등록 API 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/webhook/webhook-create.md)
-- [웹훅 (거래통보) 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/hook.md)
-
-만약, 가맹점은 1transaction 서비스에 대한 응답을 받지 못하는 경우, 망취소와 같은 기능을 통해 거래에 대한 일관성을 보장할 수 있습니다.
-
-- [망취소 API 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/cancel.md#%EB%A7%9D%EC%B7%A8%EC%86%8C)
-
-
-2. 유연성의 제한
-
-인증과 승인을 별도로 처리하는 기존 방식은 거래의 유연성을 제공합니다.
-반면, 두 과정이 하나로 합쳐서 처리하므로, 가맹점 입장에서 구간별로 별도의 처리나 검증 단계를 구현하려고 하는 부분이 제한될 수 있습니다.
-이는 특수한 상황에서 에러 대응이 더 까다로울 수 있습니다.
-
-
-결국, 1transaction 서비스는 연동의 간편함을 제공하지만, 서버 간의 네트워크 통신의 안정성, 유연성 등을 충분히 고려해야 하는 트레이드 오프가 있습니다.
-가맹점은 이러한 요소를 충분히 검토하고, 자신의 비즈니스 요구사항과 맞는지 판단 후 해당 서비스를 사용해야 합니다.
+> 이 문서는 NICEPAY가 가맹점에게 제공하는 안내입니다. 결제창 연동 전에 “인증과 승인이 어떤 개념인지, 어떤 역할 분담이 이루어지는지”를 이해할 수 있도록 정리했습니다.
 
 ---
 
-### 1 Transaction vs 2 Transaction 비교
+## 1. 결제 과정에서 나뉘는 두 가지 질문
 
-| 구분 | 1 Transaction | 2 Transaction |
-|------|---------------|---------------|
-| **인증/승인** | NICEPAY가 일괄 처리 | 가맹점이 분리 제어 |
-| **API 호출** | 결제창 호출 1회 | 결제창 + 승인 API 2회 |
-| **제어권** | NICEPAY | 가맹점 |
-| **구현 난이도** | 쉬움 | 보통 |
-| **유연성** | 낮음 | 높음 |
-| **네트워크 리스크** | 높음 (타임아웃 위험) | 낮음 (단계별 처리) |
-| **추가 검증** | 제한적 | 인증-승인 사이 가능 |
-| **에러 처리** | 어려움 | 쉬움 |
-| **권장 용도** | 간편 결제 | 표준 전자상거래 |
+| 질문 | NICEPAY가 수행하는 일 | 가맹점이 확인해야 할 시점 |
+|---|---|---|
+| **인증(Authentication)**: “이 결제수단은 유효한가?” | NICEPAY가 카드사·은행과 실시간으로 통신해 고객이 입력한 정보가 정확한지 확인합니다. | 고객이 결제창에서 결제 버튼을 눌렀을 때 |
+| **승인(Authorization)**: “확인된 금액을 청구해도 되는가?” | NICEPAY가 인증 결과를 바탕으로 카드사·은행에 실제 금액 청구를 요청합니다. | 인증에 성공한 이후, 결제를 최종 확정할 때 |
 
+### 인증이 처리되는 방식 (NICEPAY 관점)
+1. 고객이 결제창에 카드 번호, 유효기간, 금액 등을 입력하면, 해당 정보는 NICEPAY로 안전하게 전달됩니다.
+2. NICEPAY는 카드사/은행 시스템과 통신해 아래 항목을 검증합니다.
+   - 카드 번호와 유효기간이 정확한지
+   - 카드가 정지·한도 초과 상태는 아닌지
+   - 추가 인증(3D Secure 등)이 필요한지
+3. 카드사/은행으로부터 받은 결과를 가맹점이 지정한 `returnUrl`로 전달합니다.
+4. 가맹점은 응답을 받아 성공 시 `tid`, `authToken`을 저장하고 다음 단계로 진행합니다.
+
+> **중요**: 인증 단계에서는 NICEPAY가 “정보 검증”만 수행하며 금액은 청구되지 않습니다. 응답 결과에 따라 가맹점이 후속 행동을 결정해야 합니다.
+
+### 승인이 처리되는 방식 (NICEPAY 관점)
+1. 가맹점은 인증 단계에서 받은 `tid`를 사용해 승인 API(`/v1/payments/{tid}`)를 호출합니다.
+2. NICEPAY가 카드사/은행에 금액 청구를 수행하고, 결과를 API 응답과 webhook으로 전달합니다.
+3. 가맹점은 주문 상태를 갱신하고, 필요 시 고객에게 영수증 URL을 제공합니다.
+
+> **중요**: 승인 단계에서 결제는 확정되지만, 승인 실패·타임아웃 등 예외 상황에 대비한 재시도·취소 로직은 가맹점에서 준비해야 합니다.
+
+---
+
+## 2. 왜 인증과 승인을 따로 두나요?
+
+- **보안**: 인증만으로는 결제가 발생하지 않아 정보 유출 시 즉시 금전 피해로 이어지지 않습니다.
+- **유연성**: 인증과 승인 사이에 재고 확인, 고객 인증, 추가 검증 등을 가맹점 시스템에서 수행할 수 있습니다.
+- **문제 해결**: 인증 실패와 승인 실패를 구분하면 단계별 대응(재시도·취소·고객 안내)을 명확하게 설계할 수 있습니다.
+
+이 구조는 카드 결제뿐 아니라 정기결제, 가상계좌 등 다양한 시나리오에 동일하게 적용됩니다.
+
+---
+
+## 3. 개념을 적용하는 두 가지 연동 방식
+
+| 방식 | NICEPAY가 처리하는 모습 | 가맹점에서의 특징 |
+|---|---|---|
+| **1 Transaction** | NICEPAY가 인증과 승인을 내부적으로 연속 처리하고 결과를 한 번에 반환합니다. | 구현이 단순하지만, 응답 누락·타임아웃에 대비한 webhook·금액 검증이 필수입니다. |
+| **2 Transaction** | NICEPAY가 인증과 승인을 단계별로 지원하고, 가맹점이 각각 호출합니다. | 구현 공수가 늘지만, 단계별 검증·재시도·취소 등 세밀한 제어가 가능합니다. |
+
+### 1 Transaction을 준비할 때
+- **(응답 누락 방지)** `returnUrl`이 실패해도 결과를 받기 위해 [webhook](https://github.com/nicepayments/nicepay-manual/wiki/webhook-management)을 반드시 등록해야 합니다.
+- **(금액 위변조 방지)** [승인금액 검증 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-client.md#%EC%8A%B9%EC%9D%B8-%EA%B8%88%EC%95%A1-%EA%B2%80%EC%A6%9D)와 거래조회로 “정말 결제가 완료됐는지” 재확인해 주세요.
+- **(결제 표류 방지)** 응답을 받지 못한 경우 [망취소 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/cancel.md#%EB%A7%9D%EC%B7%A8%EC%86%8C)나 고객 안내 플로우를 미리 준비해야 합니다.
+- 추천 시나리오: 간편 결제, MVP, 빠른 온보딩, 낮은 거래량 서비스
+
+### 2 Transaction을 준비할 때
+- 인증 단계에서 받은 `tid`, `authToken`을 사용해 승인 요청을 직접 생성하고, 실패 시 재시도·취소를 단계별로 수행합니다.
+- webhook과 거래조회 API로 승인 결과를 두 번 이상 확인해 중복/누락을 방지해 주세요.
+- 추천 시나리오: 쇼핑몰, 정기결제, 고가 상품 결제, 복잡한 비즈니스 로직
+
+---
+
+## 4. 개념이 확장되는 사례
+
+- **정기결제**: 빌키 발급(인증)과 빌키 승인/해지(승인·취소)는 동일한 개념을 따릅니다. → [subscribe-integration.md](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration)
+- **가상계좌**: 발급(`ready`)과 입금(`paid`) webhook이 각각 인증·승인 역할을 합니다. → [webhook-test.md](https://github.com/nicepayments/nicepay-manual/wiki/webhook-test)
+- **운영 모니터링**: webhook 재시도 정책은 “승인이 정말 완료됐는지” NICEPAY가 여러 번 확인하도록 설계된 개념입니다. → [webhook-management.md](https://github.com/nicepayments/nicepay-manual/wiki/webhook-management)
+
+---
+
+## 5. 주요 용어 정리
+
+*   **인증 (Authentication)**
+    *   **설명:** 고객의 결제수단(카드, 계좌 등)이 유효한지 카드사·은행을 통해 실시간으로 확인하는 과정입니다.
+    *   **관련 명세:** [결제창(2-Transaction) 연동](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md)
+*   **승인 (Authorization)**
+    *   **설명:** 인증된 결제수단으로 실제 금액을 청구(결제)하도록 카드사·은행에 요청하는 과정입니다.
+    *   **관련 명세:** [승인 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%8A%B9%EC%9D%B8)
+*   **tid (Transaction ID)**
+    *   **설명:** NICEPAY에서 생성하는 28자의 고유한 거래 식별자입니다. 인증, 승인, 취소 등 모든 API 호출의 핵심 키로 사용됩니다.
+    *   **관련 명세:** [거래조회 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/status-transaction.md#%EA%B1%B0%EB%9E%98%EC%A1%B0%ED%9A%8Ctid-%ED%99%9C%EC%9A%A9)
+*   **authToken (Authentication Token)**
+    *   **설명:** 2 Transaction 방식에서 인증 성공 시 발급되는 일회성 토큰입니다. 이 토큰으로 승인 API를 호출하므로, 서버에서만 안전하게 관리해야 합니다.
+    *   **관련 명세:** [2 Transaction 승인 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%8A%B9%EC%9D%B8)
+*   **returnUrl**
+    *   **설명:** 결제창 절차가 끝난 후 고객이 돌아올 가맹점의 웹페이지 주소입니다. 결제 결과가 쿼리 스트링으로 전달됩니다.
+    *   **관련 명세:** [결제창 연동 가이드](https://github.com/nicepayments/nicepay-manual/wiki/real-2transaction)
+*   **webhook**
+    *   **설명:** 결제 상태 변경 시, NICEPAY가 가맹점 서버로 실시간 알림을 보내주는 기능입니다. `returnUrl`과 달리 서버 간 통신으로, 응답 누락을 방지하는 데 필수적입니다.
+    *   **관련 명세:** [웹훅(거래통보) API](https://github.com/nicepayments/nicepay-manual/blob/main/api/hook.md)
+*   **망취소 (Net Cancellation)**
+    *   **설명:** 네트워크 오류 등으로 승인 결과를 받지 못했을 때, 결제가 불확실한 상태로 남는 것을 방지하기 위해 거래를 강제로 취소하는 API입니다.
+    *   **관련 명세:** [망취소 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/cancel.md#%EB%A7%9D%EC%B7%A8%EC%86%8C)
+
+---
+
+## 6. 다음 단계 안내 (가맹점 체크리스트)
+
+1. **개념 정리**: 팀 내부에서 “인증은 NICEPAY가 카드사와 정보를 확인해 주는 단계”라는 관점을 공유해 주세요.
+2. **샌드박스 실습**: [sandbox-1transaction.md](https://github.com/nicepayments/nicepay-manual/wiki/sandbox-1transaction) 또는 [sandbox-2transaction.md](https://github.com/nicepayments/nicepay-manual/wiki/sandbox-2transaction)로 상호작용을 직접 확인해 주세요.
+3. **운영 대비**: webhook, 금액 검증, 취소 API 문서를 살펴보고, 승인 결과를 여러 경로로 검증하는 운영 프로세스를 마련해 주세요.
+
+추가 문의가 필요하면 NICEPAY 기술지원팀으로 연락해 주세요. 안정적인 결제 연동을 위해 항상 함께하겠습니다.
