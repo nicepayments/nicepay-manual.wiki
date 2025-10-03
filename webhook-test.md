@@ -1,247 +1,134 @@
-# 웹훅 테스트
+# 웹훅 테스트 가이드
 
-> 실제 결제 플로우로 웹훅 수신을 테스트하고 검증하는 가이드
+> 실제 결제 플로우를 통해 웹훅 수신을 테스트하고, 안정성 및 보안을 검증하는 실용 가이드입니다.
 
-## 사전 조건
+---
+
+## 1. 테스트 준비
+
+본격적인 테스트 전에, 웹훅을 수신하고 디버깅할 환경을 준비합니다.
 
 ### 필수 확인 사항
-- [ ] 웹훅 URL 등록 완료 ([등록 가이드](webhook-management.md) 참고)
-- [ ] 웹훅 엔드포인트 서버 실행 중
-- [ ] 결제창 연동 완료
 
-### 테스트 환경
-| 구분 | 샌드박스 | 운영 |
-|------|---------|------|
-| ClientId | S1_, S2_ prefix | R1_, R2_ prefix |
-| API | sandbox-api.nicepay.co.kr | api.nicepay.co.kr |
-| 테스트 카드 | 5465-2100-0000-0003 | 실제 카드 필요 |
+- [ ] **웹훅 URL 등록 완료:** [등록 가이드](https://github.com/nicepayments/nicepay-manual/wiki/webhook-management)를 참고하여 테스트하려는 이벤트(card, vbank 등)의 URL을 미리 등록해야 합니다.
+- [ ] **웹훅 엔드포인트 서버 실행 중:** 웹훅을 수신할 가맹점 서버가 실행 상태여야 합니다.
+- [ ] **결제창 연동 완료:** 테스트 결제를 진행할 수 있는 결제창이 준비되어 있어야 합니다.
 
----
+### 테스트 환경 정보
 
-## 카드 결제 테스트
+| 구분       | 샌드박스                        | 운영                  |
+|----------|-----------------------------|---------------------|
+| ClientId | `S1_`, `S2_` prefix         | `R1_`, `R2_` prefix |
+| API      | `sandbox-api.nicepay.co.kr` | `api.nicepay.co.kr` |
+| 테스트 카드   | `5465-2100-0000-0003`       | 실제 카드 필요            |
 
-### 1. 결제 진행
-샌드박스 또는 운영 결제창에서 카드 결제를 진행합니다.
+### 로컬 테스트 도구 (ngrok)
 
-**테스트 카드 정보 (샌드박스)**:
-- 카드번호: `5465-2100-0000-0003`
-- 유효기간: `25/12`
-- CVC: `123`
-
-### 2. 웹훅 수신 확인
-결제 완료 시 등록한 웹훅 URL로 거래통보가 전송됩니다.
-
-```json
-{
-  "resultCode": "0000",
-  "resultMsg": "정상 처리되었습니다.",
-  "tid": "ORD20240115XXXXXXXXXX",
-  "orderId": "merchant-order-123",
-  "amount": 10000,
-  "balanceAmt": 10000,
-  "payMethod": "card",
-  "status": "paid",
-  "paidAt": "2024-01-15T14:30:00+09:00",
-  "signature": "abc123def456...",
-  "ediDate": "2024-01-15T14:30:01+09:00",
-  "card": {
-    "cardCode": "06",
-    "cardName": "신한",
-    "cardNum": "123456******1234",
-    "cardQuota": 0,
-    "approveNo": "12345678"
-  }
-}
-```
-
-### 3. Signature 검증
-위변조 방지를 위해 Signature를 검증합니다.
-
-**검증 공식**:
-```
-signature = hex(sha256(tid + amount + ediDate + secretKey))
-```
-
-**검증 예제** (Node.js):
-```javascript
-const crypto = require('crypto');
-
-const data = tid + amount + ediDate + secretKey;
-const hash = crypto.createHash('sha256').update(data).digest('hex');
-
-if (hash !== signature) {
-  console.error('❌ Signature 검증 실패 - 위변조 의심');
-}
-```
-
-### 체크포인트
-- [ ] 웹훅 수신 확인 (`resultMsg`이 "sample"이 아님)
-- [ ] tid, orderId, amount 정보 일치
-- [ ] Signature 검증 성공
-- [ ] `HTTP 200` + `"OK"` 응답 전송
-
----
-
-## 가상계좌 테스트
-
-### 특징
-가상계좌는 **2번의 웹훅**을 받게 됩니다:
-1. **발급 통보** (`status: "ready"`) - 가상계좌 채번 완료
-2. **입금 통보** (`status: "paid"`) - 실제 입금 완료
-
-### 1차 웹훅: 가상계좌 발급
-```json
-{
-  "resultCode": "0000",
-  "tid": "ORD20240115YYYYYYYYYY",
-  "orderId": "merchant-order-456",
-  "amount": 50000,
-  "payMethod": "vbank",
-  "status": "ready",
-  "vbank": {
-    "vbankCode": "004",
-    "vbankName": "KB국민은행",
-    "vbankNumber": "12345678901234",
-    "vbankExpDate": "2024-01-20T23:59:59+09:00",
-    "vbankHolder": "나이스페이먼츠"
-  }
-}
-```
-
-**처리 내용**:
-- 가상계좌 정보 저장
-- 고객에게 입금 안내
-
-### 2차 웹훅: 입금 완료
-```json
-{
-  "resultCode": "0000",
-  "tid": "ORD20240115YYYYYYYYYY",
-  "orderId": "merchant-order-456",
-  "amount": 50000,
-  "payMethod": "vbank",
-  "status": "paid",
-  "paidAt": "2024-01-16T10:30:00+09:00"
-}
-```
-
-**처리 내용**:
-- 주문 상태 업데이트
-- 상품 배송 준비
-
-### 샌드박스 입금 시뮬레이션
-실제 입금 없이 테스트하려면 가맹점관리자에서 입금 처리 기능을 사용합니다.
-
----
-
-## 결제 취소 테스트
-
-### 1. 취소 API 호출
+#### 사용 예시
 ```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/payments/{tid}/cancel' \
--H 'Content-type: application/json' \
--H 'Authorization: Basic UjJfeW91cl9jbGllbnRfaWQ6...' \
--d '{
-  "orderId": "merchant-order-123",
-  "cancelAmt": 10000,
-  "reason": "고객 요청"
-}'
-```
-
-### 2. 취소 웹훅 수신
-```json
-{
-  "resultCode": "0000",
-  "tid": "ORD20240115XXXXXXXXXX",
-  "cancelledTid": "CANCEL20240115ZZZZZ",
-  "orderId": "merchant-order-123",
-  "amount": 10000,
-  "cancelAmt": 10000,
-  "balanceAmt": 0,
-  "status": "cancelled",
-  "cancelledAt": "2024-01-15T16:00:00+09:00",
-  "cancelReason": "고객 요청"
-}
-```
-
----
-
-## 로컬 환경 테스트
-
-<details>
-<summary>ngrok을 사용한 로컬 테스트</summary>
-
-### ngrok 설치 및 실행
-```bash
-# macOS
+# 1. ngrok 설치 (macOS, Homebrew 기준)
 brew install ngrok
 
-# 로컬 서버에 HTTPS 터널 생성
+# 2. 로컬 서버(예: 3000번 포트)에 터널 생성
 ngrok http 3000
 ```
 
-### 출력 예시
+#### 예상 결과
 ```
-Forwarding https://abc123.ngrok.io -> http://localhost:3000
+Forwarding   https://<랜덤 주소>.ngrok-free.app -> http://localhost:3000
 ```
+> 위 `Forwarding` 주소(`https://...`)를 복사하여 웹훅 URL로 등록하면, 로컬 환경에서 웹훅을 수신할 수 있습니다.
 
-### 웹훅 URL 등록
-```bash
-curl -X POST 'https://api.nicepay.co.kr/v1/webhook' \
--H 'Authorization: Basic ...' \
--d '{
-  "method": "card",
-  "url": "https://abc123.ngrok.io/webhook/nicepay"
-}'
-```
+### 디버깅 도구 (webhook.site)
 
-### 장점
-- ✅ 로컬 환경에서 실시간 테스트 가능
-- ✅ ngrok 웹 대시보드에서 요청/응답 확인
-- ✅ HTTPS 자동 제공
+서버를 직접 구현하기 전에 웹훅의 데이터 구조나 헤더를 확인하고 싶을 때 유용합니다.
 
-### 단점
-- ⚠️ 무료 플랜은 URL이 재시작 시 변경됨
-- ⚠️ 동시 연결 제한
-</details>
+1.  [webhook.site](https://webhook.site) 접속하여 고유 URL을 복사합니다.
+2.  복사한 URL을 NICEPAY 웹훅 URL로 등록합니다.
+3.  테스트 결제를 진행하면, 해당 사이트의 웹 UI에서 실시간으로 수신된 웹훅 요청을 모든 내용(Header, Body)과 함께 확인할 수 있습니다.
 
 ---
 
-## 디버깅
+## 2. 핵심 검증: Signature
 
-### webhook.site 활용
-실제 웹훅 데이터 구조를 확인하고 싶다면:
+> **가장 중요한 보안 절차입니다.** 모든 시나리오 테스트에 앞서, Signature 검증 로직을 최우선으로 구현해야 합니다.
 
-1. https://webhook.site 접속
-2. 고유 URL 복사
-3. NICEPAY 웹훅 URL로 등록
-4. 웹 UI에서 실시간 요청 확인
+Signature 검증은 수신한 웹훅이 NICEPAY가 보낸 원본 요청이 맞는지, 중간에 데이터가 위변조되지는 않았는지 확인하는 과정입니다. 이 절차 없이는 웹훅을 신뢰할 수 없습니다.
 
-**용도**:
-- 웹훅 데이터 구조 확인
-- Signature 값 확인
-- 헤더 정보 확인
+### 이벤트별 Signature 검증 공식
 
----
+웹훅 이벤트(`status`)의 종류에 따라 Signature를 생성하는 필드 조합이 달라집니다.
 
-## 완료 체크리스트
+| status      | Signature 생성 필드 (`+`로 문자열 연결)                   |
+|:------------|:------------------------------------------------|
+| `paid`      | `tid` + `amount` + `ediDate` + `secretKey`      |
+| `cancelled` | `tid` + `cancelAmt` + `ediDate` + `secretKey`   |
+| `ready`     | `tid` + `amount` + `vbankExpDate` + `secretKey` |
 
-### 필수 테스트
-- [ ] 카드 결제 → 웹훅 수신 확인
-- [ ] Signature 검증 구현
-- [ ] 가상계좌 2단계 웹훅 확인 (발급 + 입금)
-- [ ] 취소 웹훅 수신 확인
-
-### 검증 사항
-- [ ] `HTTP 200` + `text/html` + `"OK"` 응답
-- [ ] 중복 처리 방지 로직 구현
-- [ ] 금액 일치 확인
-- [ ] 주문 상태 정상 업데이트
+> **SecretKey 정보**
+> 검증에 사용되는 `secretKey`는 가맹점 관리자에 등록된 **48자의 SecretKey 전체**를 의미합니다.
 
 ---
 
-## 다음 단계
+## 3. 시나리오별 테스트
 
-- [1 Transaction 웹훅 & 승인금액검증](webhook-1transaction.md) - 1 Transaction 방식 특화 가이드
-- [웹훅 거래통보 명세](https://github.com/nicepayments/nicepay-manual/blob/main/api/hook.md)
-- [웹훅 플로우 다이어그램](diagrams/flow-webhook.md)
+핵심 검증 로직이 준비되었다면, 이제 시나리오별로 웹훅을 테스트합니다.
+
+### 카드 결제 테스트
+
+1.  **결제 진행:** 샌드박스 결제창에서 아래 테스트 카드로 결제를 진행합니다.
+    *   카드번호: `5465-2100-0000-0003`
+    *   유효기간: `25/12`
+    *   CVC: `123`
+2.  **웹훅 수신:** 결제 완료 시 `status: "paid"`인 웹훅이 수신됩니다.
+3.  **검증:**
+    *   수신된 웹훅의 `Signature`가 위 **2단계**에서 구현한 로직에 따라 검증되는지 확인합니다.
+    *   `tid`, `orderId`, `amount` 등 주요 정보가 예상과 일치하는지 확인합니다.
+
+### 가상계좌 테스트
+
+가상계좌는 **'발급'**과 **'입금'** 시점에 각각 웹훅이 전송됩니다.
+
+1.  **1차 웹훅 (발급):**
+    *   **테스트 방법:** 가상계좌 결제를 시도하여 계좌번호를 발급받습니다.
+    *   **수신 내용:** `status: "ready"`인 웹훅이 수신되며, `vbank` 객체에 계좌 정보가 포함됩니다.
+    *   **검증:** `ready` 상태에 맞는 Signature 공식을 사용하여 검증되는지 확인합니다.
+2.  **2차 웹훅 (입금):**
+    *   **테스트 방법:** 실제 입금 없이, 샌드박스 입금을 시뮬레이션합니다.
+        > **샌드박스 가맹점관리자** 로그인 → **'테스트 > 가상계좌 입금통보'** 메뉴에서 발급된 웹훅의 `tid`를 입력하여 입금을 강제 실행할 수 있습니다.
+    *   **수신 내용:** `status: "paid"`인 웹훅이 수신되며, `paidAt` 필드가 채워져 있습니다.
+    *   **검증:** `paid` 상태에 맞는 Signature 공식을 사용하여 검증되는지 확인합니다.
+
+### 결제 취소 테스트
+
+1.  **결제 진행:** 먼저 카드 결제를 성공시켜 `tid`를 확보합니다.
+2.  **취소 API 호출:** 해당 `tid`로 결제 취소 API를 호출합니다.
+3.  **웹훅 수신:** `status: "cancelled"`인 웹훅이 수신됩니다.
+4.  **검증:**
+    *   `cancelled` 상태에 맞는 Signature 공식을 사용하여 검증되는지 확인합니다.
+    *   `cancelAmt`가 요청한 취소 금액과 일치하는지 확인합니다.
+
+---
+
+## 4. 최종 점검
+
+모든 테스트를 마친 후, 아래 항목을 최종적으로 점검합니다.
+
+#### 필수 테스트 시나리오
+- [ ] 카드 결제 웹훅 (`paid`)
+- [ ] 가상계좌 발급 웹훅 (`ready`)
+- [ ] 가상계좌 입금 웹훅 (`paid`)
+- [ ] 결제 취소 웹훅 (`cancelled`)
+
+#### 필수 검증 로직
+- [ ] 모든 웹훅에 대해 **Signature 검증**을 수행하는가?
+- [ ] 모든 웹훅 수신 시 **`200 OK`**를 즉시 응답하는가?
+- [ ] 1-Transaction 방식의 경우, **중복 처리 방지** 로직이 정상 동작하는가?
+- [ ] DB에 저장된 주문 정보(금액, 상태 등)가 웹훅 내용과 일치하게 업데이트되는가?
+
+---
+
+## 5. 다음 단계
+
+- **[1-Transaction 웹훅 & 승인금액검증](webhook-1transaction.md):** 1-Transaction 방식을 사용한다면 반드시 읽어야 할 심화 가이드
+- **[웹훅 거래통보 명세](https://github.com/nicepayments/nicepay-manual/blob/main/api/hook.md):** 웹훅으로 전달되는 모든 필드에 대한 상세 명세
