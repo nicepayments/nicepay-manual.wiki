@@ -59,9 +59,10 @@
 <details>
     <summary>웹훅</summary>
     <ul>
-        <li><a href="">웹훅 URL 등록 테스트</a> </li>
-        <li><a href="">웹훅 테스트</a> </li>
-        <li><a href="">1 Transaction 웹훅 & 승인금액검증</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/webhook-url-regist">1. 웹훅 개념 & F&Q</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/webhook-management">2. 웹훅 URL 등록 및 관리</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/webhook-test">3. 웹훅 테스트 (실제 결제)</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/webhook-1transaction">4. 1 Transaction 웹훅 (이중화)</a> </li>
     </ul>
 </details>
 
