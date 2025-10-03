@@ -10,6 +10,101 @@
 
 이를 2 Transaction 결제 방식이라 정의합니다. 
 
+### 결제 흐름
+
+```mermaid
+sequenceDiagram
+    actor Customer as 고객
+    participant Merchant as 가맹점 서버
+    participant PayWindow as NICEPAY 결제창
+    participant NICEPAY as NICEPAY 서버
+    participant CardCo as 카드사/은행
+
+    Customer->>Merchant: 1. 상품 구매 요청
+    Merchant->>PayWindow: 2. NICEPAY 결제 페이지 호출<br/>(AUTHNICE.requestPay 호출)
+    PayWindow->>Customer: 3. 결제 페이지 제공
+
+    Note over Customer,PayWindow: 결제창 호출 파라미터<br/>clientId: R2_xxx (운영) or S2_xxx (샌드박스)<br/>orderId, amount, goodsName, returnUrl
+
+    PayWindow->>Customer: 4. 결제창 오픈
+    Customer->>PayWindow: 5. 결제 정보 입력<br/>(카드번호, 유효기간 등)
+
+    rect rgb(255, 250, 240)
+        Note over PayWindow,CardCo: 🔐 Step 1: 인증 (Authentication)
+        PayWindow->>NICEPAY: 6. 인증 요청
+        NICEPAY->>CardCo: 7. 결제수단 유효성 확인
+        CardCo-->>NICEPAY: 8. 인증 결과
+    end
+
+    alt 인증 성공 (authResultCode: 0000)
+        NICEPAY->>Merchant: 9. returnUrl로 인증 결과 전달<br/>(tid, authToken, signature)
+
+        Note over Merchant: signature 검증<br/>hex(sha256(authToken+clientId+amount+secretKey))
+
+        Merchant->>Merchant: 10. 주문 검증 및 재고 확인
+
+        rect rgb(240, 255, 240)
+            Note over Merchant,CardCo: 💳 Step 2: 승인 (Authorization)
+            Merchant->>NICEPAY: 11. 승인 API 호출<br/>POST /v1/payments/{tid}<br/>Header: Authorization Basic base64(clientId:secretKey)<br/>Body: {"amount": 1004}
+
+            NICEPAY->>CardCo: 12. 승인 요청 (실제 결제 청구)
+            CardCo-->>NICEPAY: 13. 승인 결과
+
+            NICEPAY-->>Merchant: 14. 승인 응답<br/>(tid, orderId, status: paid, approveNo)
+        end
+
+        Merchant->>Merchant: 15. signature 검증 및 DB 저장<br/>hex(sha256(tid+amount+ediDate+secretKey))
+        Merchant->>Customer: 16. 결제 완료 페이지
+
+    else 인증 실패
+        NICEPAY->>Merchant: 9. returnUrl로 실패 결과
+        Merchant->>Customer: 결제 실패 안내
+    end
+
+    Note over Merchant,NICEPAY: ✅ 구간별 제어 가능<br/>✅ 에러 처리 유연<br/>✅ 추가 검증 가능
+```
+
+## 단계별 상세 설명
+
+### Step 1: 인증 (Authentication)
+**목적**: 결제수단의 유효성만 확인 (실제 결제 X)
+
+**인증 응답 데이터**:
+```
+authResultCode: 0000
+authResultMsg: 인증 성공
+tid: ORD20231215XXXXXXXXXX (30자)
+authToken: NICEUNTxxxxxxxxxxxxxx (40자)
+signature: hex(sha256(authToken + clientId + amount + secretKey))
+```
+
+**주요 포인트**:
+- ⚠️ 인증 단계에서는 **실제 결제 발생 안 함**
+- 샌드박스: tid로 승인 시 샘플 데이터 반환
+- 운영: tid로 승인 시 실제 카드 청구
+
+### Step 2: 승인 (Authorization)
+**목적**: 실제 결제 금액 청구
+
+**승인 요청**:
+```bash
+curl -X POST 'https://api.nicepay.co.kr/v1/payments/{tid}' \
+  -H 'Content-Type: application/json' \
+  -H 'Authorization: Basic {base64(clientId:secretKey)}' \
+  -d '{"amount": 1004}'
+```
+
+**승인 응답**:
+```json
+{
+  "resultCode": "0000",
+  "tid": "ORD20231215XXXXXXXXXX",
+  "status": "paid",
+  "approveNo": "12345678",
+  "paidAt": "2023-12-15T14:30:00+09:00"
+}
+```
+
 ### API 키 준비
 
 가맹점 테스트 상점의 Server 승인 & basic 인증으로 발급 받은 clientId 및 secretKey로 아래 연동을 진행합니다.

@@ -57,24 +57,3 @@
 | /v1/card/event         | GET        | 카드 이벤트 조회   |    |
 | /v1/card/interest-free | GET        | 카드 무이자정보 조회 |    |
 | /v1/terms              | GET        | 약관조회        |    |
-
-
-> **체크아웃 API 서비스**
-
-| URI                                      | HttpMethod | 설명        | 상세 |
-|------------------------------------------|------------|-----------|----|
-| /v1/checkout                             | POST       | 체크아웃 발급   |    |
-| /v1/checkout/{sessionId}                 | GET        | 체크아웃 상태조회 |    |
-| /v1/checkout/{sessionId}/expire          | POST       | 체크아웃 만료   |    |
-| /v1/payments/checkout/{sessionId}        | GET        | 체크아웃 거래조회 |    |
-| /v1/payments/checkout/{sessionId}/cancel | POST       | 체크아웃 거래취소 |    |
-
-
-> **웹훅 URL API 서비스**
-
-| URI                         | HttpMethod | 설명    | 상세 |
-|-----------------------------|------------|-------|----|
-| /v1/webhook                 | POST       | 웹훅 등록 |    |
-| /v1/webhook                 | GET        | 웹훅 조회 |    |
-| /v1/webhook/{method}/update | POST       | 웹훅 수정 |    |
-| /v1/webhook/{method}/delete | POST       | 웹훅 삭제 |

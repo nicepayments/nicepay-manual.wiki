@@ -56,15 +56,15 @@
 | /v1/terms              | GET        | 약관조회        |    |
 
 
-> **체크아웃 API 서비스**
+> **체크아웃 API 서비스(개발 및 리모델링 중)**
 
-| URI                                      | HttpMethod | 설명        | 상세 |
-|------------------------------------------|------------|-----------|----|
-| /v1/checkout                             | POST       | 체크아웃 발급   |    |
-| /v1/checkout/{sessionId}                 | GET        | 체크아웃 상태조회 |    |
-| /v1/checkout/{sessionId}/expire          | POST       | 체크아웃 만료   |    |
-| /v1/payments/checkout/{sessionId}        | GET        | 체크아웃 거래조회 |    |
-| /v1/payments/checkout/{sessionId}/cancel | POST       | 체크아웃 거래취소 |    |
+| URI                                       | HttpMethod | 설명        | 상세 |
+|-------------------------------------------|------------|-----------|----|
+| /v1/checkout                              | POST       | 체크아웃 발급   |    |
+| /v1/checkout/{checkoutId}                 | GET        | 체크아웃 상태조회 |    |
+| /v1/checkout/{checkoutId}/expire          | POST       | 체크아웃 만료   |    |
+| /v1/payments/checkout/{checkoutId}        | GET        | 체크아웃 거래조회 |    |
+| /v1/payments/checkout/{checkoutId}/cancel | POST       | 체크아웃 거래취소 |    |
 
 
 > **웹훅 URL API 서비스**
