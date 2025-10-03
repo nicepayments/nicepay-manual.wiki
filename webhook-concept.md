@@ -37,7 +37,7 @@ NICEPAY와 가맹점 서버는 아래의 약속(Contract)을 기반으로 통신
     *   값이 일치하지 않으면, 위변조되었거나 비정상적인 요청일 가능성이 높으므로 **절대 요청을 처리해서는 안 됩니다.**
     *   `HTTP 400 Bad Request` 등으로 응답하여 NICEPAY의 불필요한 재전송을 막는 것이 좋습니다.
 
-> ➡️ **자세한 구현 방법은 [3. 웹훅 테스트 > Signature 검증](webhook-test.md#signature-검증) 문서를 참고하세요.**
+> ➡️ **자세한 구현 방법은 [3. 웹훅 테스트 > Signature 검증](https://github.com/nicepayments/nicepay-manual/wiki/webhook-test.md#signature-검증) 문서를 참고하세요.**
 
 ### 2. 200 OK 응답 (수신 확인 통보)
 
