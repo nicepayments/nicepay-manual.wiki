@@ -85,7 +85,7 @@
     *   **설명:** 2 Transaction 방식에서 인증 성공 시 발급되는 일회성 토큰입니다. 이 토큰으로 승인 API를 호출하므로, 서버에서만 안전하게 관리해야 합니다.
     *   **관련 명세:** [2 Transaction 승인 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%8A%B9%EC%9D%B8)
 *   **returnUrl**
-    *   **설명:** 결제창 절차가 끝난 후 고객이 돌아올 가맹점의 웹페이지 주소입니다. 결제 결과가 쿼리 스트링으로 전달됩니다.
+    *   **설명:** 결제창 절차가 끝난 후, NICEPAY가 가맹점에 인증결과를 응답 받을 callback 주소입니다.
     *   **관련 명세:** [결제창 연동 가이드](https://github.com/nicepayments/nicepay-manual/wiki/real-2transaction)
 *   **webhook**
     *   **설명:** 결제 상태 변경 시, NICEPAY가 가맹점 서버로 실시간 알림을 보내주는 기능입니다. `returnUrl`과 달리 서버 간 통신으로, 응답 누락을 방지하는 데 필수적입니다.
