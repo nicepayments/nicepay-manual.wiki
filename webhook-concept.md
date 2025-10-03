@@ -96,7 +96,7 @@ sequenceDiagram
 
 *   **구현 방법:** 주문 DB에 `status` 컬럼(예: `paid`)을 두거나, Redis 같은 캐시 저장소에 `orderId`를 키로 하여 처리 여부를 기록합니다. 주문 처리 로직 시작 전에 이 값을 먼저 확인하여, 이미 처리된 건이면 로직을 즉시 종료합니다.
 
-> ➡️ **자세한 구현 코드는 [4. 1-Transaction 웹훅 이중화](webhook-1transaction.md#중복-처리-방지) 문서를 참고하세요.**
+> ➡️ **자세한 구현 코드는 [4. 1-Transaction 웹훅 이중화](https://github.com/nicepayments/nicepay-manual/wiki/webhook-1transaction#중복-처리-방지) 문서를 참고하세요.**
 
 ### 패턴 2: 가상계좌의 2단계 통보 처리
 
