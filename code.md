@@ -29,8 +29,9 @@
 | 12   | NH채움       | NH           | O     | https://card.nonghyup.com/       |
 | 13   | 수협         | SUHYUP       | O     | https://www.suhyup-bank.com/     |
 | 14   | 신협         | SHINHYUP     | O     | http://www.cu.co.kr/             |
-| 15   | 우리         | WOORI        | O     | https://pc.wooricard.com/        |
+| 15   | 우리BC       | WOORI BC     | O     | https://pc.wooricard.com/        |
 | 16   | 하나         | HANA SK      | O     | https://www.hanacard.co.kr/      |
+| 17   | 우리         | WOORI        | O     | https://www.wooricard.com/       |
 | 21   | 광주         | KWANGJU      | O     | https://pib.kjbank.com/          |
 | 22   | 전북         | JEONBUK      | O     | https://www.jbbank.co.kr/        |
 | 23   | 제주         | JEJU         | O     | http://tamna.jeju.go.kr/         |
