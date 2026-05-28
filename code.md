@@ -49,10 +49,12 @@
 | 36   | KDB산업      | KDB Bank     | O     | https://www.kdb.co.kr/           |
 | 37   | 카카오뱅크   | Kakao Bank   | O     | https://www.kakaobank.com/       |
 | 38   | 케이뱅크     | KBank        |       | https://www.kbanknow.com/        |
-| 39   | 페이코포인트 | PAYCO        | O     | https://www.payco.com/           |
+| 39   | PAYCO포인트  | PAYCO        | O     | https://www.payco.com/           |
 | 40   | 카카오머니   | KAKAO        | O     | https://www.kakaopay.com/        |
 | 41   | SSG머니      | SSG          | O     | https://www.ssgpay.com/          |
 | 42   | 네이버포인트 | NAVER        | O     | https://www.naverfincorp.com/    |
+| 44   | 토스뱅크     | Toss Bank    |       | https://www.tossbank.com/        |
+| 46   | 토스머니     | Toss Money   |       | https://toss.im/                 |
 
 <br>
 
