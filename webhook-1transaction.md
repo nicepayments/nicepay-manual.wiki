@@ -249,4 +249,4 @@ curl -X POST 'https://api.nicepay.co.kr/v1/payments/ORD20240115XXX/amount' \
 - [1 Transaction 연동 (운영)](real-1transaction.md)
 - [웹훅 URL 등록 및 관리](webhook-management.md)
 - [웹훅 테스트](webhook-test.md)
-- [승인금액검증 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-client.md#승인-금액-검증)
+- [승인금액검증 API](https://github.com/nicepayments/nicepay-manual/wiki/api-check-amount)
