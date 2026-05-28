@@ -74,22 +74,22 @@
 
 *   **인증 (Authentication)**
     *   **설명:** 고객의 결제수단(카드, 계좌 등)이 유효한지 카드사·은행을 통해 실시간으로 확인하는 과정입니다.
-    *   **관련 명세:** [결제창(2-Transaction) 연동](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md)
+    *   **관련 명세:** [결제창(2-Transaction) 연동](https://github.com/nicepayments/nicepay-manual/wiki/api-payment-window-auth)
 *   **승인 (Authorization)**
     *   **설명:** 인증된 결제수단으로 실제 금액을 청구(결제)하도록 카드사·은행에 요청하는 과정입니다.
-    *   **관련 명세:** [승인 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%8A%B9%EC%9D%B8)
+    *   **관련 명세:** [승인 API](https://github.com/nicepayments/nicepay-manual/wiki/api-payment-window-approval)
 *   **tid (Transaction ID)**
     *   **설명:** NICEPAY에서 생성하는 28자의 고유한 거래 식별자입니다. 인증, 승인, 취소 등 모든 API 호출의 핵심 키로 사용됩니다.
-    *   **관련 명세:** [거래조회 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/status-transaction.md#%EA%B1%B0%EB%9E%98%EC%A1%B0%ED%9A%8Ctid-%ED%99%9C%EC%9A%A9)
+    *   **관련 명세:** [거래조회 API](https://github.com/nicepayments/nicepay-manual/wiki/api-transaction-query)
 *   **authToken (Authentication Token)**
     *   **설명:** 2 Transaction 방식에서 인증 성공 시 발급되는 일회성 토큰입니다. 이 토큰으로 승인 API를 호출하므로, 서버에서만 안전하게 관리해야 합니다.
-    *   **관련 명세:** [2 Transaction 승인 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%8A%B9%EC%9D%B8)
+    *   **관련 명세:** [2 Transaction 승인 API](https://github.com/nicepayments/nicepay-manual/wiki/api-payment-window-approval)
 *   **returnUrl**
     *   **설명:** 결제창 절차가 끝난 후, NICEPAY가 가맹점에 인증결과를 응답 받을 callback 주소입니다.
     *   **관련 명세:** [결제창 연동 가이드](https://github.com/nicepayments/nicepay-manual/wiki/real-2transaction)
 *   **webhook**
     *   **설명:** 결제 상태 변경 시, NICEPAY가 가맹점 서버로 실시간 알림을 보내주는 기능입니다. `returnUrl`과 달리 서버 간 통신으로, 응답 누락을 방지하는 데 필수적입니다.
-    *   **관련 명세:** [웹훅(거래통보) API](https://github.com/nicepayments/nicepay-manual/blob/main/api/hook.md)
+    *   **관련 명세:** [웹훅(거래통보) API](https://github.com/nicepayments/nicepay-manual/wiki/webhook-concept)
 *   **망취소 (Net Cancellation)**
     *   **설명:** 네트워크 오류 등으로 승인 결과를 받지 못했을 때, 결제가 불확실한 상태로 남는 것을 방지하기 위해 거래를 강제로 취소하는 API입니다.
     *   **관련 명세:** [망취소 API](https://github.com/nicepayments/nicepay-manual/wiki/api-net-cancel)
