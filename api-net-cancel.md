@@ -14,7 +14,7 @@
 
 > **⚠️ 주의사항**
 > - **유효기간 1시간**: 승인 요청 후 1시간이 지난 거래는 망취소가 실패합니다.
-> - **용도 한정**: 승인 요청 및 응답 수신에 실패한 경우에만 사용하세요. 일반 취소는 [취소·환불 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/cancel.md#취소환불)를 사용하세요.
+> - **용도 한정**: 승인 요청 및 응답 수신에 실패한 경우에만 사용하세요. 일반 취소는 [취소·환불 API](https://github.com/nicepayments/nicepay-manual/wiki/api-cancel)를 사용하세요.
 
 <br>
 

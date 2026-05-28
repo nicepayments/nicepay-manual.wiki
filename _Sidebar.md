@@ -97,11 +97,11 @@
     <summary>승인</summary>
     <ul>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%8A%B9%EC%9D%B8">결제</a> </li>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/cancel.md#%EC%B7%A8%EC%86%8C%ED%99%98%EB%B6%88">취소</a> </li>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/cancel.md#%EB%A7%9D%EC%B7%A8%EC%86%8C">망상취소 - orderId</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/api-cancel">취소</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/api-net-cancel">망취소 - orderId</a> </li>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/status-transaction.md#%EA%B1%B0%EB%9E%98%EC%A1%B0%ED%9A%8Ctid-%ED%99%9C%EC%9A%A9">거래조회 - tid</a> </li>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/status-transaction.md#%EA%B1%B0%EB%9E%98%EC%A1%B0%ED%9A%8Corderid-%ED%99%9C%EC%9A%A9">거래조회 - orderId</a> </li>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-client.md#%EC%8A%B9%EC%9D%B8-%EA%B8%88%EC%95%A1-%EA%B2%80%EC%A6%9D">승인금액검증</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/api-check-amount">승인금액검증</a> </li>
     </ul>
 </details>
 

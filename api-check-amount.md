@@ -82,7 +82,7 @@ Content-type: application/json
 resultCode=0000 & isValid=false → 금액 위변조 → 즉시 취소 API 호출
 ```
 
-- [취소 API 명세](https://github.com/nicepayments/nicepay-manual/blob/main/api/cancel.md#취소환불)
+- [취소·환불 API](https://github.com/nicepayments/nicepay-manual/wiki/api-cancel)
 - [망취소 API](https://github.com/nicepayments/nicepay-manual/wiki/api-net-cancel) (네트워크 타임아웃 시)
 
 <br>
