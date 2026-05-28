@@ -88,6 +88,8 @@
     <ul>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-client.md#%EA%B2%B0%EC%A0%9C%EC%B0%BD-client-%EC%8A%B9%EC%9D%B8-%EB%AA%A8%EB%8D%B8">1Transaction</a> </li>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EA%B2%B0%EC%A0%9C%EC%B0%BD-server-%EC%8A%B9%EC%9D%B8-%EB%AA%A8%EB%8D%B8">2Transaction</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/api-payment-window-auth">2Transaction 인증 요청/응답 명세</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/api-payment-window-approval">2Transaction 승인 요청/응답 명세</a> </li>
     </ul>
 </details>
 
