@@ -5,6 +5,7 @@
 모든 결제 흐름에서 반드시 알아야 할 기본 개념과 용어를 정리했습니다.
 
 - [인증 & 승인 개념 이해하기](https://github.com/nicepayments/nicepay-manual/wiki/concept_auth_and_approve)
+- [코드집](https://github.com/nicepayments/nicepay-manual/wiki/code) — HTTP 상태코드, 카드코드, 은행코드, API 응답코드 참조표
 
 ## 샌드박스 서비스
 
