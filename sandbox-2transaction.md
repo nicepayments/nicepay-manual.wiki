@@ -16,7 +16,7 @@
 
 ### 인증(결제창) 요청
 
-- [2 Transaction 인증 요청 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9A%94%EC%B2%AD-%EB%AA%85%EC%84%B8)
+- [2 Transaction 인증 요청 명세서](https://github.com/nicepayments/nicepay-manual/wiki/api-payment-window-server#결제창-요청-명세)
 
 > **결제창 JS SDK 삽입**
 
@@ -62,7 +62,7 @@
     - 가맹점에서 판매하는 상품 금액
 - (6): `returnUrl: 'http://localhost:4567/serverAuth'`
     - 가맹점에서 인증에 대한 응답 결과를 반환 받을 URL
-    - [2 Transaction 인증 응답 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9D%91%EB%8B%B5-%EB%AA%85%EC%84%B8-server-%EC%8A%B9%EC%9D%B8-%EB%AA%A8%EB%8D%B8)
+    - [2 Transaction 인증 응답 명세서](https://github.com/nicepayments/nicepay-manual/wiki/api-payment-window-server#인증-응답-명세)
 
 > **인증 요청에 대한 F&Q**
 
@@ -77,7 +77,7 @@
 
 ### 인증 응답
 
-- [2 Transaction 인증 응답 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9D%91%EB%8B%B5-%EB%AA%85%EC%84%B8-server-%EC%8A%B9%EC%9D%B8-%EB%AA%A8%EB%8D%B8)
+- [2 Transaction 인증 응답 명세서](https://github.com/nicepayments/nicepay-manual/wiki/api-payment-window-server#인증-응답-명세)
 
 인증 요청이 정상적인 처리가 되었다면 인증 요청시 `returnUrl` 필드에 기입한 URL로 인증에 대한 응답 결과를 받을 수 있습니다.
 
@@ -111,7 +111,7 @@ signature: {{hex(sha256(authToken + clientId + amount + secretKey}}     // (3)
 
 ### 승인 요청
 
-- [2 Transaction 승인 요청 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9A%94%EC%B2%AD-%EB%AA%85%EC%84%B8-1)
+- [2 Transaction 승인 요청 명세서](https://github.com/nicepayments/nicepay-manual/wiki/api-payment-window-server#승인-요청-명세)
 
 > **승인 요청 curl**
 
@@ -153,7 +153,7 @@ powershell "[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('clientId:s
 
 ### 승인 응답
 
-- [2 Transaction 승인 응답](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#%EC%9D%91%EB%8B%B5-%EB%AA%85%EC%84%B8)
+- [2 Transaction 승인 응답](https://github.com/nicepayments/nicepay-manual/wiki/api-payment-window-server#승인-응답-명세)
 
 > **승인 응답에 대한 설명**
 
