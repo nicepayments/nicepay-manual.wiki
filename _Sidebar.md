@@ -11,6 +11,13 @@
     </ul>
 </details>
 
+<details>
+    <summary>코드집</summary>
+    <ul>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/code">HTTP 상태코드 / 카드코드 / 은행코드 / API 응답코드</a> </li>
+    </ul>
+</details>
+
 <h1>샌드박스 서비스</h1>
 
 <details>
