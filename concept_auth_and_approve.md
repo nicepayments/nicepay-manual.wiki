@@ -52,7 +52,7 @@
 ### 1 Transaction을 준비할 때
 - **(응답 누락 방지)** `returnUrl`이 실패해도 결과를 받기 위해 [webhook](https://github.com/nicepayments/nicepay-manual/wiki/webhook-management)을 반드시 등록해야 합니다.
 - **(금액 위변조 방지)** [승인금액 검증 API](https://github.com/nicepayments/nicepay-manual/wiki/api-check-amount)와 거래조회로 “정말 결제가 완료됐는지” 재확인해 주세요.
-- **(결제 표류 방지)** 응답을 받지 못한 경우 [망취소 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/cancel.md#%EB%A7%9D%EC%B7%A8%EC%86%8C)나 고객 안내 플로우를 미리 준비해야 합니다.
+- **(결제 표류 방지)** 응답을 받지 못한 경우 [망취소 API](https://github.com/nicepayments/nicepay-manual/wiki/api-net-cancel)나 고객 안내 플로우를 미리 준비해야 합니다.
 - 추천 시나리오: 간편 결제, MVP, 빠른 온보딩, 낮은 거래량 서비스
 
 ### 2 Transaction을 준비할 때
@@ -92,7 +92,7 @@
     *   **관련 명세:** [웹훅(거래통보) API](https://github.com/nicepayments/nicepay-manual/blob/main/api/hook.md)
 *   **망취소 (Net Cancellation)**
     *   **설명:** 네트워크 오류 등으로 승인 결과를 받지 못했을 때, 결제가 불확실한 상태로 남는 것을 방지하기 위해 거래를 강제로 취소하는 API입니다.
-    *   **관련 명세:** [망취소 API](https://github.com/nicepayments/nicepay-manual/blob/main/api/cancel.md#%EB%A7%9D%EC%B7%A8%EC%86%8C)
+    *   **관련 명세:** [망취소 API](https://github.com/nicepayments/nicepay-manual/wiki/api-net-cancel)
 
 ---
 
