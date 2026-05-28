@@ -53,8 +53,8 @@
 | 40   | 카카오머니   | KAKAO        | O     | https://www.kakaopay.com/        |
 | 41   | SSG머니      | SSG          | O     | https://www.ssgpay.com/          |
 | 42   | 네이버포인트 | NAVER        | O     | https://www.naverfincorp.com/    |
-| 44   | 토스뱅크     | Toss Bank    |       | https://www.tossbank.com/        |
-| 46   | 토스머니     | Toss Money   |       | https://toss.im/                 |
+| 44   | 토스뱅크     | Toss Bank    | O     | https://www.tossbank.com/        |
+| 46   | 토스머니     | Toss Money   | O     | https://toss.im/                 |
 
 <br>
 
