@@ -56,14 +56,6 @@
 </details>
 
 <details>
-    <summary>정기결제</summary>
-    <ul>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/subscribe-concept">정기결제 서비스</a> </li>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration">정기결제 연동 시나리오</a> </li>
-    </ul>
-</details>
-
-<details>
     <summary>웹훅</summary>
     <ul>
         <li><a href="https://github.com/nicepayments/nicepay-manual/wiki/webhook-concept">1. 웹훅 개념 & F&Q</a> </li>
@@ -114,15 +106,6 @@
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout/checkout-status-retrieve.md">체크아웃 상태조회</a> </li>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout/checkout-transaction-retrieve.md">체크아웃 거래조회</a> </li>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/checkout/checkout-transaction-cancel.md">체크아웃 거래취소</a> </li>
-    </ul>
-</details>
-
-<details>
-    <summary>정기결제</summary>
-    <ul>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%ED%82%A4%EB%B0%9C%EA%B8%89">빌키 발급</a> </li>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%ED%82%A4%EC%8A%B9%EC%9D%B8">빌키 승인</a> </li>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%ED%82%A4%EC%82%AD%EC%A0%9C">발키 만료</a> </li>
     </ul>
 </details>
 

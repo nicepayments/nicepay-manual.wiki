@@ -38,7 +38,7 @@
 - **유연성**: 인증과 승인 사이에 재고 확인, 고객 인증, 추가 검증 등을 가맹점 시스템에서 수행할 수 있습니다.
 - **문제 해결**: 인증 실패와 승인 실패를 구분하면 단계별 대응(재시도·취소·고객 안내)을 명확하게 설계할 수 있습니다.
 
-이 구조는 카드 결제뿐 아니라 정기결제, 가상계좌 등 다양한 시나리오에 동일하게 적용됩니다.
+이 구조는 카드 결제뿐 아니라 가상계좌 등 다양한 시나리오에 동일하게 적용됩니다.
 
 ---
 
@@ -58,13 +58,12 @@
 ### 2 Transaction을 준비할 때
 - 인증 단계에서 받은 `tid`, `authToken`을 사용해 승인 요청을 직접 생성하고, 실패 시 재시도·취소를 단계별로 수행합니다.
 - webhook과 거래조회 API로 승인 결과를 두 번 이상 확인해 중복/누락을 방지해 주세요.
-- 추천 시나리오: 쇼핑몰, 정기결제, 고가 상품 결제, 복잡한 비즈니스 로직
+- 추천 시나리오: 쇼핑몰, 고가 상품 결제, 복잡한 비즈니스 로직
 
 ---
 
 ## 4. 개념이 확장되는 사례
 
-- **정기결제**: 빌키 발급(인증)과 빌키 승인/해지(승인·취소)는 동일한 개념을 따릅니다. → [subscribe-integration.md](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration)
 - **가상계좌**: 발급(`ready`)과 입금(`paid`) webhook이 각각 인증·승인 역할을 합니다. → [webhook-test.md](https://github.com/nicepayments/nicepay-manual/wiki/webhook-test)
 - **운영 모니터링**: webhook 재시도 정책은 “승인이 정말 완료됐는지” NICEPAY가 여러 번 확인하도록 설계된 개념입니다. → [webhook-management.md](https://github.com/nicepayments/nicepay-manual/wiki/webhook-management)
 

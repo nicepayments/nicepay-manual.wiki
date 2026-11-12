@@ -45,9 +45,9 @@ NICEPAY 내부 승인 처리
 > 1 Transaction에서는 웹훅을 먼저 확인한 후, 결제 상태가 여전히 불확실할 때 망취소를 사용하세요.
 > → [1 Transaction 웹훅 이중화](https://github.com/nicepayments/nicepay-manual/wiki/webhook-1transaction)
 
-### 빌링 등 Server-side 결제
+### Server-side 결제
 
-빌키 승인(`/v1/subscribe/{bid}/payments`) 또는 기타 서버 직접 승인 구간에서 타임아웃이 발생한 경우.
+서버 직접 승인 구간에서 타임아웃이 발생한 경우.
 
 <br>
 
