@@ -41,56 +41,7 @@
 
 ### 빌키 발급 프로세스
 
-- [빌키 발급 API 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#요청-명세-body)
-
-빌키 발급은 정기결제를 위한 핵심 과정으로, 고객의 결제 정보를 안전하게 보호하면서도, 가맹점이 이후 정기결제를 수행할 수 있게 하는 메커니즘이 있습니다.
-
-- **고객 결제정보 수집**: 가맹점은 고객으로부터 필요한 결제정보(신용카드 번호, 유효일, 주민번호 및 사업자번호, 카드 비밀번호 등, 카유주비)를 수집합니다.
-
-- **암호화**: 수집된 결제정보는 보안을 위해 가맹점에서 암호화 처리를 진행합니다.
-
-- **나이스페이먼츠 전송**: 암호화된 결제정보를 가맹점이 나이스페이먼츠에 전송합니다.
-
-- **결제정보 유효성 검증**: 나이스페이먼츠는 전달받은 결제정보의 유효성을 검증합니다. 이 과정에서 실제로 유효한 카드 정보인지, 만료되지 않았는지 등을 확인합니다.
-
-- **빌키 생성 및 발급**: 유효성 검증이 통과된 결제정보에 대하여 나이스페이먼츠는 빌링키(빌키)를 생성합니다. 이 빌키는 특정 고객의 결제 수단에 접근할 수 있는 고유한 키 값으로, 실제 결제정보 대신 사용됩니다.
-
-- **가맹점에 빌키 전송**: 생성된 빌키를 나이스페이먼츠가 가맹점에게 전송합니다.
-
-- **빌키 저장 및 활용**: 가맹점은 전달받은 빌키를 안전하게 저장하고, 정기결제가 필요할 때마다 해당 빌키를 활용하여 승인 요청을 나이스페이먼츠에 전송합니다.
-
-```mermaid
-sequenceDiagram
-    actor Customer as 고객
-    participant Merchant as 가맹점 서버
-    participant NICEPAY as NICEPAY 서버
-    participant CardCo as 카드사
-
-    Customer->>Merchant: 1. 정기결제 서비스 신청
-    Merchant->>Customer: 2. 약관 동의 요청<br/>(개인정보 수집/이용)
-    Customer->>Merchant: 3. 약관 동의 + 결제정보 입력<br/>(카드번호, 유효기간, 생년월일, 카드PW)
-
-    rect rgb(255, 240, 245)
-        Note over Merchant: 🔐 결제정보 암호화
-        Merchant->>Merchant: 4. encData 생성<br/>AES128(secretKey 앞16자리) or<br/>AES256(secretKey 32자, IV 16자)
-    end
-
-    Merchant->>NICEPAY: 5. 빌키 발급 요청<br/>POST /v1/subscribe/regist<br/>{encData, orderId, encMode}
-
-    NICEPAY->>NICEPAY: 6. encData 복호화
-    NICEPAY->>CardCo: 7. 카드 유효성 확인
-    CardCo-->>NICEPAY: 8. 유효성 확인 결과
-
-    alt 유효한 카드
-        NICEPAY->>NICEPAY: 9. BID 생성<br/>BIKY + 30자 고유 ID
-        NICEPAY-->>Merchant: 10. 빌키 발급 성공<br/>{bid, tid, cardCode, cardName}
-        Merchant->>Merchant: 11. BID 저장 (DB)<br/>고객ID와 매핑
-        Merchant->>Customer: 12. 구독 등록 완료 안내
-    else 유효하지 않은 카드
-        NICEPAY-->>Merchant: 10. 빌키 발급 실패
-        Merchant->>Customer: 12. 등록 실패 안내
-    end
-```
+> 빌키 발급은 추후 빌링 결제창 연동 방식으로 개발할 예정입니다.
 
 ### 빌키 승인 (정기결제 승인 실행)
 

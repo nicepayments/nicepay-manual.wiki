@@ -35,7 +35,6 @@
 
 | URI                          | HttpMethod | 설명   | 상세            |
 |------------------------------|------------|------|---------------|
-| /v1/subscribe/regist         | POST       | 빌키발급 | 기정의된 응답 값을 반환 |
 | /v1/subscribe/{bid}/payments | POST       | 빌키승인 | 기정의된 응답 값을 반환 |
 | /v1/subscribe/{bid}/expire   | POST       | 빌키삭제 |               |
 
