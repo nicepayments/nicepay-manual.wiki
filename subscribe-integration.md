@@ -2,7 +2,7 @@
 
 ## 정기결제 서비스 연동
 
-나이스페이먼츠 for StartUp 서비스는 가맹점의 정기결제 서비스를 위해 세 가지 API를 제공하고 있습니다.
+나이스페이먼츠 for StartUp 서비스는 가맹점의 정기결제 서비스를 위해 빌키 승인, 빌키 삭제 API를 제공하고 있습니다. 빌키 발급은 추후 빌링 결제창 연동 방식으로 개발할 예정입니다.
 
 1. [빌키 발급](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-발급) 
 2. [빌키 승인](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-승인)
