@@ -28,6 +28,15 @@
 | /v1/check-amount/{tid}      | POST       | 승인금액검증         |    |
 
 
+> **정기결제 서비스**
+
+| URI                          | HttpMethod | 설명              | 상세 |
+|------------------------------|------------|-----------------|----|
+| /v1/subscribe/regist         | POST       | 빌키발급            |    |
+| /v1/subscribe/{bid}/payments | POST       | 빌키승인            |    |
+| /v1/subscribe/{bid}/expire   | POST       | 빌키삭제            |    |
+
+
 > **현금 영수증 서비스**
 
 | URI                          | HttpMethod | 설명              | 상세 |
