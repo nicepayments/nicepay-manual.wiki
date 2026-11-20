@@ -41,7 +41,35 @@
 
 ### 빌키 발급 프로세스
 
-> 빌키 발급은 추후 빌링 결제창 연동 방식으로 개발할 예정입니다.
+빌키 발급은 고객의 결제수단을 정기결제에 쓸 수 있도록 등록하는 단계입니다.
+고객의 카드정보는 나이스페이먼츠 빌링 결제창에서만 입력되며, 가맹점은 카드정보를 받거나 저장하지 않습니다.
+
+- **빌링 결제창 호출**: 가맹점은 결제창을 `isBill: "Y"`, `amount: 0`으로 호출합니다.
+
+- **결제수단 인증**: 고객은 빌링 결제창에서 결제수단을 인증합니다.
+
+- **인증 결과 전달**: 나이스페이먼츠는 인증 결과를 가맹점의 `returnUrl`로 전달합니다.
+
+- **빌키 발급 요청**: 가맹점 서버는 인증 결과를 검증한 뒤, 인증 후 10분 안에 받은 tid로 빌키 발급을 요청합니다.
+
+- **빌키 저장**: 가맹점은 발급된 BID를 저장하고, 이후 빌키 승인에 사용합니다.
+
+```mermaid
+sequenceDiagram
+    actor Customer as 고객
+    participant Merchant as 가맹점
+    participant NICEPAY as NICEPAY 서버
+    participant CardCo as 카드사, 간편결제사
+
+    Customer->>Merchant: 1. 정기결제 등록 요청
+    Merchant->>NICEPAY: 2. 빌링 결제창 호출<br/>{isBill: "Y", amount: 0}
+    Customer->>CardCo: 3. 결제수단 인증
+    NICEPAY-->>Merchant: 4. 인증 결과 (returnUrl)<br/>{tid, isBill: "Y"}
+    Merchant->>NICEPAY: 5. 빌키 발급 요청<br/>POST /v1/subscribe/{tid}/issue
+    NICEPAY->>CardCo: 6. 빌키 발급
+    NICEPAY-->>Merchant: 7. 발급 결과<br/>{bid, status: issued}
+    Merchant->>Customer: 8. 정기결제 등록 완료 안내
+```
 
 ### 빌키 승인 (정기결제 승인 실행)
 

@@ -2,7 +2,7 @@
 
 ## 정기결제 서비스 연동
 
-나이스페이먼츠 for StartUp 서비스는 가맹점의 정기결제 서비스를 위해 빌키 승인, 빌키 삭제 API를 제공하고 있습니다. 빌키 발급은 추후 빌링 결제창 연동 방식으로 개발할 예정입니다.
+나이스페이먼츠 for StartUp 서비스는 가맹점의 정기결제 서비스를 위해 빌링 결제창과 빌키 발급, 빌키 승인, 빌키 삭제 API를 제공하고 있습니다.
 
 1. [빌키 발급](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-발급) 
 2. [빌키 승인](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-승인)
@@ -11,7 +11,154 @@
 
 ### 빌키 발급
 
-> 빌키 발급은 추후 빌링 결제창 연동 방식으로 개발할 예정입니다.
+빌키 발급은 빌링 결제창으로 결제자의 결제수단을 인증한 뒤, 가맹점 서버가 인증 결과로 BID를 발급받는 과정입니다.
+
+결제자의 카드정보는 결제창에서만 입력되며, 가맹점은 카드정보를 받거나 저장하지 않습니다.
+
+> **중요한 고려사항**
+> - Server 승인 모델(2transaction)로 발급된 clientId(`R2_`)에서만 사용할 수 있습니다.
+> - 결제창 인증 성공은 빌키 발급 완료가 아닙니다. 인증 후 **10분 안에** 빌키 발급 API를 호출해야 합니다.
+> - 인증 결과의 tid로 승인 API(`/v1/payments/{tid}`)를 호출하면 `U158`로 거절됩니다.
+
+빌키 발급을 지원하는 결제수단은 아래와 같습니다.
+
+| method        | 결제수단            | mallUserId |
+|---------------|-----------------|------------|
+| card          | 신용카드            | 선택         |
+| kakaopay      | 카카오페이           | 필수         |
+| naverpayCard  | 네이버페이-신용카드      | 필수         |
+| naverpayPoint | 네이버페이-포인트       | 필수         |
+| tosspay       | 토스페이            | 필수         |
+
+```mermaid
+sequenceDiagram
+    actor Customer as 고객
+    participant Browser as 가맹점 웹
+    participant Merchant as 가맹점 서버
+    participant NICEPAY as NICEPAY
+
+    Customer->>Browser: 1. 정기결제 등록 요청
+    Browser->>NICEPAY: 2. 빌링 결제창 호출<br/>AUTHNICE.requestPay({isBill: "Y", amount: 0})
+    Customer->>NICEPAY: 3. 결제수단 인증
+    NICEPAY->>Merchant: 4. 인증 결과 POST (returnUrl)<br/>{authResultCode, tid, isBill: "Y", signature}
+    Merchant->>Merchant: 5. 금액, 주문번호, signature 검증
+    Merchant->>NICEPAY: 6. 빌키 발급 요청 (인증 후 10분 안)<br/>POST /v1/subscribe/{tid}/issue
+    NICEPAY-->>Merchant: 7. 빌키 발급 결과<br/>{resultCode, bid, status: issued}
+    Merchant->>Merchant: 8. BID 저장
+```
+
+#### 1. 빌링 결제창 호출
+
+```html
+<script src="https://pay.nicepay.co.kr/v1/js/"></script>
+<script>
+function billing() {
+  AUTHNICE.requestPay({
+    clientId: 'R2_xxxxxxxxxxxxxxxx',
+    method: 'card',
+    isBill: 'Y',                                  // (1) 빌링 결제창 호출
+    amount: 0,                                    // (2) 빌키 발급은 0원
+    orderId: '{가맹점의 주문번호}',               // (3) 요청마다 고유한 값
+    goodsName: '정기구독',
+    mallUserId: '{가맹점의 회원 ID}',             // (4) 간편결제는 필수
+    returnUrl: 'https://your.site.com/billing/return',
+    fnError: function (result) {
+      alert('개발자확인용 : ' + result.errorMsg + '')
+    }
+  });
+}
+</script>
+```
+
+- (1): `isBill: 'Y'`
+    - 빌링 결제창으로 호출합니다.
+    - 일반결제에서는 `isBill`을 보내지 않습니다.
+- (2): `amount: 0`
+    - 빌키 발급은 0원으로 요청합니다. 0원이 아니면 결제창이 열리지 않습니다.
+- (3): `orderId`
+    - 빌키 발급을 마쳤거나 발급 중인 orderId로는 다시 호출할 수 없습니다.
+    - 인증 실패, 결제자 취소로 끝난 orderId는 다시 쓸 수 있습니다.
+- (4): `mallUserId`
+    - 카카오페이, 네이버페이, 토스페이는 필수입니다. 20바이트 이하로 보냅니다.
+
+#### 2. 인증 결과 검증
+
+인증이 끝나면 `returnUrl`로 인증 결과가 POST됩니다. 응답 항목은 [결제창(2transaction) 응답](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-window-server.md#응답-명세-server-승인-모델)과 같고, 인증에 성공하면 `isBill: "Y"`가 추가됩니다.
+
+- `authResultCode`가 `0000`인지 확인합니다.
+- `amount`(0), `orderId`가 가맹점이 생성한 결제정보와 같은지 확인합니다.
+- `signature`가 `hex(sha256(authToken + clientId + amount + SecretKey))`와 같은지 확인합니다.
+
+#### 3. 빌키 발급 요청
+
+```bash
+curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' # (1) 빌키 발급을 위한 endpoint
+--header 'Content-Type: application/json' 
+--header 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' 
+--data '{
+	"amount":0                                     # (2) 0원
+	,"ediDate":"2026-11-20T10:00:00.000+09:00"     # (3) 전문생성일시
+	,"signData":"{위변조 검증 Data}"               # (4) 위변조 검증 Data
+}'
+```
+
+- (1): `curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue'`
+    - {tid}는 `returnUrl`로 받은 tid 값으로 대체
+- (2): `"amount":0`
+    - 0이 아니면 `U502`로 거절됩니다.
+- (3): `"ediDate"`
+    - 필수 값, ISO 8601 형식
+- (4): `"signData"`
+    - 필수 값, `hex(sha256(tid + amount + ediDate + SecretKey))`
+
+빌키 발급 응답입니다. 성공 여부는 HTTP 상태가 아니라 `resultCode`로 판정합니다.
+
+```bash
+{
+  "resultCode": "0000",
+  "resultMsg": "{결과 메시지}",
+  "tid": "{거래번호}",
+  "orderId": "{가맹점의 주문번호}",
+  "bid": "BIKY{나이스페이먼츠가 발급한 빌키}", # (1) 빌키
+  "authDate": "{인증일자}",
+  "cardCode": "{카드사 코드}",
+  "cardName": "{카드사 이름}",
+  "messageSource": "nicepay",
+  "mallUserId": "{가맹점의 회원 ID}",
+  "status": "issued"                          # (2) 빌키 발급 상태
+}
+```
+
+- (1): `"bid"`
+    - 빌키 승인, 빌키 삭제 요청에 사용합니다. 가맹점 서버에 안전하게 저장하고 브라우저로 전달하지 않습니다.
+- (2): `"status"`
+    - `issued`: 발급, `failed`: 실패
+
+#### 4. 응답을 받지 못한 경우
+
+- 같은 tid로 빌키 발급 API를 다시 호출합니다. 이미 발급된 tid면 처음 발급 응답과 같은 응답을 받습니다.
+- 같은 tid의 발급 결과는 `GET /v1/subscribe/{tid}/issue`로도 조회할 수 있습니다. 조회는 발급 상태를 바꾸지 않습니다.
+
+<details>
+<summary>빌키 발급 응답코드</summary>
+
+| resultCode | 설명                                | 조치                                  |
+|------------|-----------------------------------|-------------------------------------|
+| 0000       | 정상 처리되었습니다.                       | BID를 저장합니다.                         |
+| U100       | {0} 필수입력항목이 누락되었습니다.              | 요청 값을 확인합니다.                        |
+| U119       | 지원하지 않는 지불수단입니다.                  | 결제창 호출부터 다시 진행합니다.                  |
+| U120       | TID가 유효하지 않습니다.                    | returnUrl로 받은 tid를 그대로 전달합니다.        |
+| U121       | 인증 요청내역이 존재하지 않습니다.               | 인증한 clientId로 호출합니다. (HTTP 404)     |
+| U155       | 2TR 빌링 인증 결과가 아닙니다.               | `isBill: "Y"`로 호출한 결제창의 tid만 전달합니다. |
+| U156       | 빌키 발급을 처리하고 있습니다. 잠시 뒤 다시 요청해 주세요. | 잠시 뒤 같은 tid로 다시 호출합니다.              |
+| U157       | 인증 뒤 빌키 발급 유효시간이 지났습니다.           | 결제창 호출부터 다시 진행합니다.                  |
+| U159       | 빌키 발급 결과를 저장하지 못해 발급에 실패했습니다.      | 결제창 호출부터 다시 진행합니다.                  |
+| U162       | 빌키 발급을 요청하기 전입니다.                 | (결과 조회) 빌키 발급 API를 호출합니다.           |
+| U163       | 빌키 발급 결과를 확인할 수 없습니다.              | 나이스페이에 문의합니다.                       |
+| U312       | SIGN DATA 검증에 실패하였습니다.             | signData 생성규칙을 확인합니다.               |
+| U502       | 요청 금액이 올바르지 않습니다.                 | amount를 0으로 전달합니다.                  |
+
+</details>
 
 ---
 
