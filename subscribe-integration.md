@@ -17,7 +17,7 @@
 
 > **중요한 고려사항**
 > - Server 승인 모델(2transaction)로 발급된 clientId에서만 사용할 수 있습니다.
-> - 결제창 인증 성공은 빌키 발급 완료가 아닙니다. 인증 후 **10분 안에** 빌키 발급 API를 호출해야 합니다.
+> - 결제창 인증 성공은 빌키 발급 완료가 아닙니다. 인증 후 **10분 안에** 빌키 발급 확정 API를 호출해야 합니다.
 > - 인증 결과의 tid로 승인 API(`/v1/payments/{tid}`)를 호출하면 `U158`로 거절됩니다.
 
 빌키 발급을 지원하는 결제수단은 아래와 같습니다.
@@ -42,8 +42,8 @@ sequenceDiagram
     Customer->>NICEPAY: 3. 결제수단 인증
     NICEPAY->>Merchant: 4. 인증 결과 POST (returnUrl)<br/>{authResultCode, tid, isBill: "Y", signature}
     Merchant->>Merchant: 5. 금액, 주문번호, signature 검증
-    Merchant->>NICEPAY: 6. 빌키 발급 요청 (인증 후 10분 안)<br/>POST /v1/subscribe/{tid}/issue
-    NICEPAY-->>Merchant: 7. 빌키 발급 결과<br/>{resultCode, bid, status: issued}
+    Merchant->>NICEPAY: 6. 빌키 발급 확정 요청 (인증 후 10분 안)<br/>POST /v1/subscribe/{tid}/issue
+    NICEPAY-->>Merchant: 7. 빌키 발급 확정 결과<br/>{resultCode, bid, status: issued}
     Merchant->>Merchant: 8. BID 저장
 ```
 
@@ -89,10 +89,10 @@ function billing() {
 - `amount`(0), `orderId`가 가맹점이 생성한 결제정보와 같은지 확인합니다.
 - `signature`가 `hex(sha256(authToken + clientId + amount + SecretKey))`와 같은지 확인합니다.
 
-#### 3. 빌키 발급 요청
+#### 3. 빌키 발급 확정 요청
 
 ```bash
-curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' # (1) 빌키 발급을 위한 endpoint
+curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' # (1) 빌키 발급 확정을 위한 endpoint
 --header 'Content-Type: application/json' 
 --header 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' 
 --data '{
@@ -111,7 +111,7 @@ curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' #
 - (4): `"signData"`
     - 필수 값, `hex(sha256(tid + amount + ediDate + SecretKey))`
 
-빌키 발급 응답입니다. 성공 여부는 HTTP 상태가 아니라 `resultCode`로 판정합니다.
+빌키 발급 확정 응답입니다. 성공 여부는 HTTP 상태가 아니라 `resultCode`로 판정합니다.
 
 ```bash
 {
@@ -136,11 +136,11 @@ curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' #
 
 #### 4. 응답을 받지 못한 경우
 
-- 같은 tid로 빌키 발급 API를 다시 호출합니다. 이미 발급된 tid면 처음 발급 응답과 같은 응답을 받습니다.
-- 같은 tid의 발급 결과는 `GET /v1/subscribe/{tid}/issue`로도 조회할 수 있습니다. 조회는 발급 상태를 바꾸지 않습니다.
+- 같은 tid로 빌키 발급 확정 API를 다시 호출합니다. 이미 발급된 tid면 처음 확정 응답과 같은 응답을 받습니다.
+- 같은 tid의 빌키 발급 확정 결과는 빌키 발급 확정 결과 조회(`GET /v1/subscribe/{tid}/issue`)로도 확인할 수 있습니다. 결과 조회는 발급 상태를 바꾸지 않습니다.
 
 <details>
-<summary>빌키 발급 응답코드</summary>
+<summary>빌키 발급 확정 응답코드</summary>
 
 | resultCode | 설명                                | 조치                                  |
 |------------|-----------------------------------|-------------------------------------|
@@ -153,7 +153,7 @@ curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' #
 | U156       | 빌키 발급을 처리하고 있습니다. 잠시 뒤 다시 요청해 주세요. | 잠시 뒤 같은 tid로 다시 호출합니다.              |
 | U157       | 인증 뒤 빌키 발급 유효시간이 지났습니다.           | 결제창 호출부터 다시 진행합니다.                  |
 | U159       | 빌키 발급 결과를 저장하지 못해 발급에 실패했습니다.      | 결제창 호출부터 다시 진행합니다.                  |
-| U162       | 빌키 발급을 요청하기 전입니다.                 | (결과 조회) 빌키 발급 API를 호출합니다.           |
+| U162       | 빌키 발급을 요청하기 전입니다.                 | (결과 조회) 빌키 발급 확정 API를 호출합니다.           |
 | U163       | 빌키 발급 결과를 확인할 수 없습니다.              | 나이스페이에 문의합니다.                       |
 | U312       | SIGN DATA 검증에 실패하였습니다.             | signData 생성규칙을 확인합니다.               |
 | U502       | 요청 금액이 올바르지 않습니다.                 | amount를 0으로 전달합니다.                  |

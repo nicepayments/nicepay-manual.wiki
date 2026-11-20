@@ -50,7 +50,7 @@
 
 - **인증 결과 전달**: 나이스페이먼츠는 인증 결과를 가맹점의 `returnUrl`로 전달합니다.
 
-- **빌키 발급 요청**: 가맹점 서버는 인증 결과를 검증한 뒤, 인증 후 10분 안에 받은 tid로 빌키 발급을 요청합니다.
+- **빌키 발급 확정 요청**: 가맹점 서버는 인증 결과를 검증한 뒤, 인증 후 10분 안에 받은 tid로 빌키 발급 확정을 요청합니다.
 
 - **빌키 저장**: 가맹점은 발급된 BID를 저장하고, 이후 빌키 승인에 사용합니다.
 
@@ -65,9 +65,9 @@ sequenceDiagram
     Merchant->>NICEPAY: 2. 빌링 결제창 호출<br/>{isBill: "Y", amount: 0}
     Customer->>CardCo: 3. 결제수단 인증
     NICEPAY-->>Merchant: 4. 인증 결과 (returnUrl)<br/>{tid, isBill: "Y"}
-    Merchant->>NICEPAY: 5. 빌키 발급 요청<br/>POST /v1/subscribe/{tid}/issue
+    Merchant->>NICEPAY: 5. 빌키 발급 확정 요청<br/>POST /v1/subscribe/{tid}/issue
     NICEPAY->>CardCo: 6. 빌키 발급
-    NICEPAY-->>Merchant: 7. 발급 결과<br/>{bid, status: issued}
+    NICEPAY-->>Merchant: 7. 빌키 발급 확정 결과<br/>{bid, status: issued}
     Merchant->>Customer: 8. 정기결제 등록 완료 안내
 ```
 

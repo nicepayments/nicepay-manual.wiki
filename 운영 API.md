@@ -32,8 +32,8 @@
 
 | URI                          | HttpMethod | 설명              | 상세 |
 |------------------------------|------------|-----------------|----|
-| /v1/subscribe/{tid}/issue    | POST       | 빌키발급            |    |
-| /v1/subscribe/{tid}/issue    | GET        | 빌키발급 결과 조회      |    |
+| /v1/subscribe/{tid}/issue    | POST       | 빌키발급 확정         |    |
+| /v1/subscribe/{tid}/issue    | GET        | 빌키발급 확정 결과 조회   |    |
 | /v1/subscribe/{bid}/payments | POST       | 빌키승인            |    |
 | /v1/subscribe/{bid}/expire   | POST       | 빌키삭제            |    |
 

@@ -43,7 +43,7 @@ This is the **NICEPAY Manual Wiki** repository containing comprehensive document
 - Net Cancel: `/v1/payments/netcancel`
 - Transaction Query: `/v1/payments/{tid}` or `/v1/payments/find/{orderId}`
 - Amount Validation: `/v1/check-amount/{tid}` (for 1-transaction reliability)
-- Subscribe (Billing): billing payment window (`isBill: "Y"`, `amount: 0`, 2transaction only), `/v1/subscribe/{tid}/issue` (POST issue, GET result), `/v1/subscribe/{bid}/payments`, `/v1/subscribe/{bid}/expire`
+- Subscribe (Billing): billing payment window (`isBill: "Y"`, `amount: 0`, 2transaction only), `/v1/subscribe/{tid}/issue` (POST 빌키 발급 확정, GET 빌키 발급 확정 결과 조회), `/v1/subscribe/{bid}/payments`, `/v1/subscribe/{bid}/expire`
 - Cash Receipt: `/v1/receipt`
 - Webhook: POST `/v1/webhook`, GET `/v1/webhook`, POST `/v1/webhook/{method}/update`, POST `/v1/webhook/{method}/delete`
 
