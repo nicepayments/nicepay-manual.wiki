@@ -47,6 +47,8 @@ sequenceDiagram
 
 ### 빌링 결제창 호출
 
+- [빌링 결제창 요청 명세](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#빌링-결제창-요청-명세)
+
 빌링 결제창은 정기결제에 쓸 결제수단을 결제자가 인증하는 결제창입니다. 결제창 JS는 일반결제와 같고, `isBill`과 `amount`만 다르게 보냅니다.
 
 빌링 결제창을 지원하는 결제수단은 아래와 같습니다.
@@ -106,6 +108,8 @@ function billing() {
 ---
 
 ### 빌키 확정
+
+- [빌키 확정 API 명세](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#빌키확정)
 
 빌키 확정은 빌링 결제창 인증 결과의 tid로 BID를 발급받는 API입니다. 인증 후 10분 안에 호출해야 합니다.
 

@@ -120,7 +120,8 @@
 <details>
     <summary>정기결제</summary>
     <ul>
-        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%ED%82%A4%EB%B0%9C%EA%B8%89">빌키 발급</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%EB%A7%81-%EA%B2%B0%EC%A0%9C%EC%B0%BD-%ED%98%B8%EC%B6%9C">빌링 결제창 호출</a> </li>
+        <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%ED%82%A4%ED%99%95%EC%A0%95">빌키 확정</a> </li>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%ED%82%A4%EC%8A%B9%EC%9D%B8">빌키 승인</a> </li>
         <li><a href="https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#%EB%B9%8C%ED%82%A4%EC%82%AD%EC%A0%9C">발키 만료</a> </li>
     </ul>

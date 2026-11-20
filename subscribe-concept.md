@@ -41,6 +41,7 @@
 
 ### 빌링 결제창 호출
 
+- [빌링 결제창 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#빌링-결제창-호출)
 - [빌링 결제창 호출 연동](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌링-결제창-호출)
 
 빌링 결제창 호출은 고객이 정기결제에 쓸 결제수단을 인증하는 단계입니다.
@@ -54,6 +55,7 @@
 
 ### 빌키 확정
 
+- [빌키 확정 API 명세서](https://github.com/nicepayments/nicepay-manual/blob/main/api/payment-subscribe.md#빌키확정)
 - [빌키 확정 연동](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-확정)
 
 빌키 확정은 빌링 결제창 인증 결과로 BID를 발급받는 단계입니다.
