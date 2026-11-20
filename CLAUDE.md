@@ -28,7 +28,7 @@ This is the **NICEPAY Manual Wiki** repository containing comprehensive document
 ### Key Integration Patterns
 - **sandbox-1transaction.md** / **real-1transaction.md**: Single-step payment integration
 - **sandbox-2transaction.md** / **real-2transaction.md**: Two-step auth/approval flow
-- **subscribe-concept.md** / **subscribe-integration.md**: Recurring payment (빌키 발급/승인/삭제)
+- **subscribe-concept.md** / **subscribe-integration.md**: Recurring payment (빌링 결제창 호출/빌키 확정/승인/삭제)
 - **webhook-concept.md**: Webhook concepts, necessity, and FAQ (mandatory for virtual accounts & 1-transaction)
 - **webhook-management.md**: Webhook URL registration, modification, and deletion via API
 - **webhook-test.md**: Testing webhook with actual payment scenarios
@@ -43,7 +43,7 @@ This is the **NICEPAY Manual Wiki** repository containing comprehensive document
 - Net Cancel: `/v1/payments/netcancel`
 - Transaction Query: `/v1/payments/{tid}` or `/v1/payments/find/{orderId}`
 - Amount Validation: `/v1/check-amount/{tid}` (for 1-transaction reliability)
-- Subscribe (Billing): billing payment window (`isBill: "Y"`, `amount: 0`, 2transaction only), `/v1/subscribe/{tid}/issue` (POST 빌키 발급 확정, GET 빌키 발급 확정 결과 조회), `/v1/subscribe/{bid}/payments`, `/v1/subscribe/{bid}/expire`
+- Subscribe (Billing): billing payment window (`isBill: "Y"`, `amount: 0`, 2transaction only), `/v1/subscribe/{tid}/issue` (POST 빌키 확정, GET 빌키 확정 결과 조회). Flow: 빌링 결제창 호출 -> 빌키 확정 -> 빌키 승인 -> 빌키 삭제, `/v1/subscribe/{bid}/payments`, `/v1/subscribe/{bid}/expire`
 - Cash Receipt: `/v1/receipt`
 - Webhook: POST `/v1/webhook`, GET `/v1/webhook`, POST `/v1/webhook/{method}/update`, POST `/v1/webhook/{method}/delete`
 

@@ -2,33 +2,14 @@
 
 ## 정기결제 서비스 연동
 
-나이스페이먼츠 for StartUp 서비스는 가맹점의 정기결제 서비스를 위해 빌링 결제창과 빌키 발급, 빌키 승인, 빌키 삭제 API를 제공하고 있습니다.
+나이스페이먼츠 for StartUp 서비스는 가맹점의 정기결제 서비스를 위해 빌링 결제창과 빌키 확정, 빌키 승인, 빌키 삭제 API를 제공하고 있습니다.
 
-1. [빌키 발급](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-발급) 
-2. [빌키 승인](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-승인)
-3. [빌키 삭제](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-삭제)
+정기결제는 아래 순서로 연동합니다.
 
-
-### 빌키 발급
-
-빌키 발급은 빌링 결제창으로 결제자의 결제수단을 인증한 뒤, 가맹점 서버가 인증 결과로 BID를 발급받는 과정입니다.
-
-결제자의 카드정보는 결제창에서만 입력되며, 가맹점은 카드정보를 받거나 저장하지 않습니다.
-
-> **중요한 고려사항**
-> - Server 승인 모델(2transaction)로 발급된 clientId에서만 사용할 수 있습니다.
-> - 결제창 인증 성공은 빌키 발급 완료가 아닙니다. 인증 후 **10분 안에** 빌키 발급 확정 API를 호출해야 합니다.
-> - 인증 결과의 tid로 승인 API(`/v1/payments/{tid}`)를 호출하면 `U158`로 거절됩니다.
-
-빌키 발급을 지원하는 결제수단은 아래와 같습니다.
-
-| method        | 결제수단            | mallUserId |
-|---------------|-----------------|------------|
-| card          | 신용카드            | 선택         |
-| kakaopay      | 카카오페이           | 필수         |
-| naverpayCard  | 네이버페이-신용카드      | 필수         |
-| naverpayPoint | 네이버페이-포인트       | 필수         |
-| tosspay       | 토스페이            | 필수         |
+1. [빌링 결제창 호출](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌링-결제창-호출): 결제자가 빌링 결제창에서 결제수단을 인증합니다.
+2. [빌키 확정](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-확정): 가맹점 서버가 인증 결과의 tid로 BID를 발급받습니다.
+3. [빌키 승인](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-승인): 결제일마다 BID로 결제를 요청합니다.
+4. [빌키 삭제](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-삭제): 구독을 해지하면 BID를 삭제합니다.
 
 ```mermaid
 sequenceDiagram
@@ -37,15 +18,46 @@ sequenceDiagram
     participant Merchant as 가맹점 서버
     participant NICEPAY as NICEPAY
 
-    Customer->>Browser: 1. 정기결제 등록 요청
-    Browser->>NICEPAY: 2. 빌링 결제창 호출<br/>AUTHNICE.requestPay({isBill: "Y", amount: 0})
-    Customer->>NICEPAY: 3. 결제수단 인증
-    NICEPAY->>Merchant: 4. 인증 결과 POST (returnUrl)<br/>{authResultCode, tid, isBill: "Y", signature}
-    Merchant->>Merchant: 5. 금액, 주문번호, signature 검증
-    Merchant->>NICEPAY: 6. 빌키 발급 확정 요청 (인증 후 10분 안)<br/>POST /v1/subscribe/{tid}/issue
-    NICEPAY-->>Merchant: 7. 빌키 발급 확정 결과<br/>{resultCode, bid, status: issued}
-    Merchant->>Merchant: 8. BID 저장
+    Note over Customer,NICEPAY: 1. 빌링 결제창 호출
+    Customer->>Browser: 정기결제 등록 요청
+    Browser->>NICEPAY: 빌링 결제창 호출<br/>AUTHNICE.requestPay({isBill: "Y", amount: 0})
+    Customer->>NICEPAY: 결제수단 인증
+    NICEPAY->>Merchant: 인증 결과 POST (returnUrl)<br/>{authResultCode, tid, isBill: "Y", signature}
+    Merchant->>Merchant: 금액, 주문번호, signature 검증
+
+    Note over Customer,NICEPAY: 2. 빌키 확정 (인증 후 10분 안)
+    Merchant->>NICEPAY: 빌키 확정 요청<br/>POST /v1/subscribe/{tid}/issue
+    NICEPAY-->>Merchant: 빌키 확정 결과<br/>{resultCode, bid, status: issued}
+    Merchant->>Merchant: BID 저장
+
+    Note over Customer,NICEPAY: 3. 빌키 승인 (결제일마다)
+    Merchant->>NICEPAY: POST /v1/subscribe/{bid}/payments
+
+    Note over Customer,NICEPAY: 4. 빌키 삭제 (구독 해지)
+    Merchant->>NICEPAY: POST /v1/subscribe/{bid}/expire
 ```
+
+> **중요한 고려사항**
+> - Server 승인 모델(2transaction)로 발급된 clientId에서만 사용할 수 있습니다.
+> - 빌링 결제창 인증이 성공해도 BID는 발급되지 않습니다. 인증 후 **10분 안에** 빌키 확정 API를 호출해야 합니다.
+> - 인증 결과의 tid로 승인 API(`/v1/payments/{tid}`)를 호출하면 `U158`로 거절됩니다.
+> - 결제자의 카드정보는 빌링 결제창에서만 입력되며, 가맹점은 카드정보를 받거나 저장하지 않습니다.
+
+---
+
+### 빌링 결제창 호출
+
+빌링 결제창은 정기결제에 쓸 결제수단을 결제자가 인증하는 결제창입니다. 결제창 JS는 일반결제와 같고, `isBill`과 `amount`만 다르게 보냅니다.
+
+빌링 결제창을 지원하는 결제수단은 아래와 같습니다.
+
+| method        | 결제수단            | mallUserId |
+|---------------|-----------------|------------|
+| card          | 신용카드            | 선택         |
+| kakaopay      | 카카오페이           | 필수         |
+| naverpayCard  | 네이버페이-신용카드      | 필수         |
+| naverpayPoint | 네이버페이-포인트       | 필수         |
+| tosspay       | 토스페이            | 필수         |
 
 #### 1. 빌링 결제창 호출
 
@@ -57,7 +69,7 @@ function billing() {
     clientId: 'R2_xxxxxxxxxxxxxxxx',
     method: 'card',
     isBill: 'Y',                                  // (1) 빌링 결제창 호출
-    amount: 0,                                    // (2) 빌키 발급은 0원
+    amount: 0,                                    // (2) 빌링 결제창은 0원
     orderId: '{가맹점의 주문번호}',               // (3) 요청마다 고유한 값
     goodsName: '정기구독',
     mallUserId: '{가맹점의 회원 ID}',             // (4) 간편결제는 필수
@@ -74,10 +86,10 @@ function billing() {
     - 빌링 결제창으로 호출합니다.
     - 일반결제에서는 `isBill`을 보내지 않습니다.
 - (2): `amount: 0`
-    - 빌키 발급은 0원으로 요청합니다. 0원이 아니면 결제창이 열리지 않습니다.
+    - 빌링 결제창은 0원으로 호출합니다. 0원이 아니면 결제창이 열리지 않습니다.
 - (3): `orderId`
     - 요청마다 새 orderId를 보냅니다.
-    - 결제나 빌키 발급에 쓴 orderId는 다시 쓰지 않습니다.
+    - 이미 쓴 orderId는 다시 쓰지 않습니다.
 - (4): `mallUserId`
     - 카카오페이, 네이버페이, 토스페이는 필수입니다. 20바이트 이하로 보냅니다.
 
@@ -89,10 +101,18 @@ function billing() {
 - `amount`(0), `orderId`가 가맹점이 생성한 결제정보와 같은지 확인합니다.
 - `signature`가 `hex(sha256(authToken + clientId + amount + SecretKey))`와 같은지 확인합니다.
 
-#### 3. 빌키 발급 확정 요청
+검증이 끝나면 인증 결과의 tid로 [빌키 확정](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-확정)을 요청합니다.
+
+---
+
+### 빌키 확정
+
+빌키 확정은 빌링 결제창 인증 결과의 tid로 BID를 발급받는 API입니다. 인증 후 10분 안에 호출해야 합니다.
+
+#### 1. 빌키 확정 요청
 
 ```bash
-curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' # (1) 빌키 발급 확정을 위한 endpoint
+curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' # (1) 빌키 확정을 위한 endpoint
 --header 'Content-Type: application/json' 
 --header 'Authorization: Basic ZWVjOGQzNTA4Y2IwNDI1ZGI5NTViMzBi...' 
 --data '{
@@ -103,7 +123,7 @@ curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' #
 ```
 
 - (1): `curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue'`
-    - {tid}는 `returnUrl`로 받은 tid 값으로 대체
+    - {tid}는 빌링 결제창 `returnUrl`로 받은 tid 값으로 대체
 - (2): `"amount":0`
     - 0이 아니면 `U502`로 거절됩니다.
 - (3): `"ediDate"`
@@ -111,7 +131,9 @@ curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' #
 - (4): `"signData"`
     - 필수 값, `hex(sha256(tid + amount + ediDate + SecretKey))`
 
-빌키 발급 확정 응답입니다. 성공 여부는 HTTP 상태가 아니라 `resultCode`로 판정합니다.
+#### 2. 빌키 확정 응답
+
+성공 여부는 HTTP 상태가 아니라 `resultCode`로 판정합니다.
 
 ```bash
 {
@@ -125,41 +147,41 @@ curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' #
   "cardName": "{카드사 이름}",
   "messageSource": "nicepay",
   "mallUserId": "{가맹점의 회원 ID}",
-  "status": "issued"                          # (2) 빌키 발급 상태
+  "status": "issued"                          # (2) 빌키 확정 결과
 }
 ```
 
 - (1): `"bid"`
-    - 빌키 승인, 빌키 삭제 요청에 사용합니다. 가맹점 서버에 안전하게 저장하고 브라우저로 전달하지 않습니다.
+    - [빌키 승인](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-승인), [빌키 삭제](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-삭제) 요청에 사용합니다. 가맹점 서버에 안전하게 저장하고 브라우저로 전달하지 않습니다.
 - (2): `"status"`
     - `issued`: 발급, `failed`: 실패
 
-#### 4. 응답을 받지 못한 경우
+#### 3. 응답을 받지 못한 경우
 
-- 같은 tid로 빌키 발급 확정 API를 다시 호출합니다. 이미 발급된 tid면 처음 확정 응답과 같은 응답을 받습니다.
-- 같은 tid의 빌키 발급 확정 결과는 빌키 발급 확정 결과 조회(`GET /v1/subscribe/{tid}/issue`)로도 확인할 수 있습니다. 결과 조회는 발급 상태를 바꾸지 않습니다.
+- 같은 tid로 빌키 확정 API를 다시 호출합니다. 이미 발급된 tid면 처음 확정 응답과 같은 응답을 받습니다.
+- 같은 tid의 빌키 확정 결과는 빌키 확정 결과 조회(`GET /v1/subscribe/{tid}/issue`)로도 확인할 수 있습니다. 결과 조회는 확정 상태를 바꾸지 않습니다.
 
 <details>
-<summary>빌키 발급 확정 응답코드</summary>
+<summary>빌키 확정 응답코드</summary>
 
 | resultCode | 설명                                | 조치                                  |
 |------------|-----------------------------------|-------------------------------------|
 | 0000       | 정상 처리되었습니다.                       | BID를 저장합니다.                         |
 | U100       | {0} 필수입력항목이 누락되었습니다.              | 요청 값을 확인합니다.                        |
-| U119       | 지원하지 않는 지불수단입니다.                  | 결제창 호출부터 다시 진행합니다.                  |
+| U119       | 지원하지 않는 지불수단입니다.                  | 빌링 결제창 호출부터 다시 진행합니다.               |
 | U120       | TID가 유효하지 않습니다.                    | returnUrl로 받은 tid를 그대로 전달합니다.        |
 | U121       | 인증 요청내역이 존재하지 않습니다.               | 인증한 clientId로 호출합니다. (HTTP 404)     |
-| U155       | 2TR 빌링 인증 결과가 아닙니다.               | `isBill: "Y"`로 호출한 결제창의 tid만 전달합니다. |
+| U155       | 2TR 빌링 인증 결과가 아닙니다.               | 빌링 결제창(`isBill: "Y"`)의 tid만 전달합니다.   |
 | U156       | 빌키 발급을 처리하고 있습니다. 잠시 뒤 다시 요청해 주세요. | 잠시 뒤 같은 tid로 다시 호출합니다.              |
-| U157       | 인증 뒤 빌키 발급 유효시간이 지났습니다.           | 결제창 호출부터 다시 진행합니다.                  |
-| U159       | 빌키 발급 결과를 저장하지 못해 발급에 실패했습니다.      | 결제창 호출부터 다시 진행합니다.                  |
-| U162       | 빌키 발급을 요청하기 전입니다.                 | (결과 조회) 빌키 발급 확정 API를 호출합니다.           |
+| U157       | 인증 뒤 빌키 발급 유효시간이 지났습니다.           | 빌링 결제창 호출부터 다시 진행합니다.               |
+| U159       | 빌키 발급 결과를 저장하지 못해 발급에 실패했습니다.      | 빌링 결제창 호출부터 다시 진행합니다.               |
+| U162       | 빌키 발급을 요청하기 전입니다.                 | (결과 조회) 빌키 확정 API를 호출합니다.           |
 | U163       | 빌키 발급 결과를 확인할 수 없습니다.              | 나이스페이에 문의합니다.                       |
 | U312       | SIGN DATA 검증에 실패하였습니다.             | signData 생성규칙을 확인합니다.               |
 | U502       | 요청 금액이 올바르지 않습니다.                 | amount를 0으로 전달합니다.                  |
 | 9999       | 일시적인 오류가 발생하였습니다.                 | 같은 tid로 다시 호출해 `status`를 확인합니다.     |
 
-표에 없는 `resultCode`가 올 수 있습니다(결제수단사 응답 코드 등). `status`가 `failed`이면 발급이 실패한 것이므로 결제창 호출부터 다시 진행합니다.
+표에 없는 `resultCode`가 올 수 있습니다(결제수단사 응답 코드 등). `status`가 `failed`이면 빌키 확정이 실패한 것이므로 빌링 결제창 호출부터 다시 진행합니다.
 
 </details>
 
@@ -171,7 +193,7 @@ curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{tid}/issue' #
 
 빌키 승인은 정기 결제 서비스를 구축하기 위해 실제 승인 요청하는 과정의 API 입니다.
 
-[빌키 발급](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-발급)을 통해 발급 받은 BID를 통해 빌키 승인을 요청합니다.
+[빌키 확정](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-확정)을 통해 발급 받은 BID를 통해 빌키 승인을 요청합니다.
 
 ```bash
 curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{bid}/payments' # (1) 빌키 승인을 위한 endpoint
@@ -188,7 +210,7 @@ curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{bid}/payments
 
 - (1): `curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/{bid}/payments'`
     - 빌키 승인을 위한 endpoint
-    - {bid}는 [빌키 발급](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-발급)를 통해 발급 받은 BID 값으로 대체
+    - {bid}는 [빌키 확정](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-확정)을 통해 발급 받은 BID 값으로 대체
 
 - (2): `"orderId":"{가맹점의 API 요청 식별자}"`
     - 가맹점에서 빌키 승인 요청을 위한 고유 요청 식별자
@@ -283,7 +305,7 @@ curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/BIKY{나이스
 
 - (1): `curl --request POST --url 'https://api.nicepay.co.kr/v1/subscribe/BIKY{나이스페이먼츠가 발급한 빌키}/expire'`
   - 빌키 삭제를 위한 endpoint
-  - {bid}는 [빌키 발급](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-발급)를 통해 발급 받은 BID 값으로 대체
+  - {bid}는 [빌키 확정](https://github.com/nicepayments/nicepay-manual/wiki/subscribe-integration#빌키-확정)을 통해 발급 받은 BID 값으로 대체
 
 - (2): `"orderId":"{가맹점의 API 요청 식별자}"`
   - 가맹점에서 빌키 승인 요청을 위한 고유 요청 식별자
