@@ -64,22 +64,7 @@
 
 - **빌키 저장**: 가맹점은 발급된 BID를 저장하고, 이후 빌키 승인에 사용합니다.
 
-```mermaid
-sequenceDiagram
-    actor Customer as 고객
-    participant Merchant as 가맹점
-    participant NICEPAY as NICEPAY 서버
-    participant CardCo as 카드사, 간편결제사
-
-    Customer->>Merchant: 1. 정기결제 등록 요청
-    Merchant->>NICEPAY: 2. 빌링 결제창 호출<br/>{isBill: "Y", amount: 0}
-    Customer->>CardCo: 3. 결제수단 인증
-    NICEPAY-->>Merchant: 4. 인증 결과 (returnUrl)<br/>{tid, isBill: "Y"}
-    Merchant->>NICEPAY: 5. 빌키 확정 요청<br/>POST /v1/subscribe/{tid}/issue
-    NICEPAY->>CardCo: 6. 빌키 발급
-    NICEPAY-->>Merchant: 7. 빌키 확정 결과<br/>{bid, status: issued}
-    Merchant->>Customer: 8. 정기결제 등록 완료 안내
-```
+<img src="https://raw.githubusercontent.com/nicepayments/nicepay-manual/main/image/payment-subscribe-window.svg" width="800px">
 
 ### 빌키 승인 (정기결제 승인 실행)
 
@@ -98,36 +83,14 @@ sequenceDiagram
 
 - **가맹점 처리**: 가맹점은 나이스페이먼츠로부터 받은 승인 결과를 기반으로 필요한 내부 처리를 진행합니다.
 
-```mermaid
-sequenceDiagram
-	actor Customer as 고객
-	participant Scheduler as 스케줄러
-	participant Merchant as 가맹점 서버
-	participant DB as 가맹점 DB
-	participant NICEPAY as NICEPAY 서버
-	participant CardCo as 카드사
+<img src="https://raw.githubusercontent.com/nicepayments/nicepay-manual/main/image/payment-subscribe-billing.svg" width="800px">
 
-    Scheduler->>Merchant: 1. 결제일 도래 트리거<br/>(매월 1일, 매주 월요일 등)
-    Merchant->>DB: 2. 결제 대상 조회<br/>(BID, 고객정보, 결제금액)
-    DB-->>Merchant: 3. 결제 대상 목록
+가맹점 서버는 결제일마다 아래 순서로 빌키 승인을 처리합니다.
 
-    loop 각 고객별
-        Merchant->>NICEPAY: 4. 빌키 승인 요청<br/>POST /v1/subscribe/{bid}/payments<br/>{orderId, amount, goodsName}
-
-        NICEPAY->>CardCo: 5. 결제 승인 요청
-        CardCo-->>NICEPAY: 6. 승인 결과
-
-        alt 승인 성공
-            NICEPAY-->>Merchant: 7. 승인 성공<br/>{tid, status:paid, approveNo}
-            Merchant->>DB: 8. 결제 내역 저장<br/>(TID, 승인번호, 결제일시)
-            Merchant->>Customer: 9. 결제 완료 알림<br/>(이메일/SMS)
-        else 승인 실패
-            NICEPAY-->>Merchant: 7. 승인 실패<br/>{resultCode, resultMsg}
-            Merchant->>DB: 8. 실패 내역 기록
-            Merchant->>Customer: 9. 결제 실패 안내<br/>결제수단 확인 요청
-        end
-    end
-```
+1. 스케줄러가 결제일(매월 1일, 매주 월요일 등)에 결제 대상(BID, 고객정보, 결제금액)을 조회합니다.
+2. 고객별로 `POST /v1/subscribe/{bid}/payments`에 `orderId`, `amount`, `goodsName`을 보내 승인을 요청합니다.
+3. 승인에 성공하면 TID, 승인번호, 결제일시를 저장하고 고객에게 결제 완료를 알립니다.
+4. 승인에 실패하면 실패 내역(`resultCode`, `resultMsg`)을 기록하고 고객에게 결제수단 확인을 요청합니다.
 
 ### 빌키 삭제 (구독 해지)
 
@@ -140,24 +103,6 @@ sequenceDiagram
 
 - **가맹점의 정책**: 일정 기간동안 빌링키를 사용하지 않는 고객, 또는 특정 조건에 따라 서비스를 제공하지 않게 된 고객의 빌링키를 정기적으로 삭제할 수 있습니다.
 
-```mermaid
-sequenceDiagram
-    actor Customer as 고객
-    participant Merchant as 가맹점 서버
-    participant DB as 가맹점 DB
-    participant NICEPAY as NICEPAY 서버
+<img src="https://raw.githubusercontent.com/nicepayments/nicepay-manual/main/image/payment-subscribe-expire.svg" width="800px">
 
-    Customer->>Merchant: 1. 구독 해지 요청
-    Merchant->>DB: 2. 고객의 BID 조회
-    DB-->>Merchant: 3. BID 정보
-
-    Merchant->>NICEPAY: 4. 빌키 삭제 요청<br/>POST /v1/subscribe/{bid}/expire<br/>{orderId}
-
-    NICEPAY->>NICEPAY: 5. BID 만료 처리
-    NICEPAY-->>Merchant: 6. 삭제 완료<br/>{resultCode:0000, bid}
-
-    Merchant->>DB: 7. BID 삭제/만료 상태 업데이트
-    Merchant->>Customer: 8. 구독 해지 완료 안내
-
-    Note over NICEPAY: ⚠️ 삭제된 BID로는<br/>더 이상 승인 불가
-```
+가맹점은 빌키 삭제 응답을 받은 뒤, 저장해 둔 BID를 삭제하거나 만료 상태로 바꿉니다.
